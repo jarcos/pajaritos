@@ -33,7 +33,9 @@ en la copia local; si trabajas desde un clon limpio, no lo tendrás.
 Antes de empujar, en local:
 
 ```
-pruebas/puerta.sh
+python3.12 -m venv pruebas/.venv
+pruebas/.venv/bin/python -m pip install -r pruebas/requirements-dev.txt
+sh pruebas/puerta.sh
 ```
 
 Corre lo mismo que el job `comprobar` de CI, más la suite:
@@ -159,7 +161,13 @@ Es un grep y tiene que salir vacío.
 
 ### Cobertura — trinquete, no aspiración
 
-- Suelo actual: **no hay**, porque no hay suite todavía.
+- Suelo de Python: **17,25 %**, con líneas y ramas (18,25 % medido el
+  22-12-2026). Se aplica en `pruebas/correr.sh` a todo el Python de
+  `herramientas/` y `services/`, incluidos los ficheros sin tests.
+- Suelo de JS: **96,98 % de líneas, 84 % de ramas y 94,45 % de funciones** de
+  `app/logica.js`, con la cobertura de `node --test` (Node 22.8 o posterior).
+  `app/app.js` y `app/sw.js` **no se miden**. Todo `app/*.js` tiene que estar
+  declarado en `pruebas/correr.sh` como medido o sin medir.
 - En cuanto `pruebas/correr.sh` cubra algo de forma estable, se declara el
   suelo en el propio repo y **sólo sube**. Bajarlo es una decisión explícita
   con su commit y su motivo.
@@ -173,9 +181,10 @@ Es un grep y tiene que salir vacío.
 - [ ] Extraer `app/logica.js` con las funciones puras de mareas, fenología y
       filtros, y que reciban el estado por argumento.
 - [ ] Un test por cada trampa de «Las trampas conocidas».
-- [ ] Cobertura de Python (`coverage.py` como dependencia sólo de desarrollo) y
+- [x] Cobertura de Python (`coverage.py` como dependencia sólo de desarrollo) y
       suelo inicial.
-- [ ] Cobertura de JS y suelo inicial.
+- [x] Cobertura de JS y suelo inicial.
+- [ ] Medir `app/app.js` y `app/sw.js`.
 
 ## Convenciones
 

@@ -21,3 +21,8 @@ SETUP.md
 # Bytecode de Python (herramientas y tests)
 __pycache__/
 *.py[cod]
+
+# Entorno y datos de cobertura de la suite
+pruebas/.venv/
+.coverage
+.coverage.*

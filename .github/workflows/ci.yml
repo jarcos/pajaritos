@@ -29,9 +29,23 @@ jobs:
       - name: Los scripts de shell parsean
         run: for f in herramientas/*.sh scripts/*.sh pruebas/*.sh; do sh -n "$f" || exit 1; done
 
-      # La suite. Sin dependencias: unittest de la stdlib y `node --test`, que
-      # viene en Node. En local es lo mismo que `pruebas/puerta.sh` corre al
-      # final.
+      # La dependencia de cobertura sólo se instala en el entorno de pruebas.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Fijado: los umbrales de cobertura de `node --test` piden Node 22.8 o
+      # posterior, y las cifras pueden variar entre versiones.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Dependencias de desarrollo
+        run: |
+          python3 -m venv pruebas/.venv
+          pruebas/.venv/bin/python -m pip install -r pruebas/requirements-dev.txt
+
+      # En local, pruebas/puerta.sh ejecuta la misma suite.
       - name: Suite de tests
         run: sh pruebas/correr.sh
 

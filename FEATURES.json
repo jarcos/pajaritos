@@ -66,9 +66,11 @@
       "titulo": "Cobertura de Python con suelo declarado",
       "porque": "Hay 10 tests de validar-datos.py y nadie sabe qué parte del guión ejecutan. Kona tenía 188 tests verdes y el 32% del código sin ejecutar nunca; aquí puede estar pasando lo mismo a menor escala.",
       "detalle": "coverage.py como dependencia SOLO de desarrollo — nada entra en los servicios ni en el tar del despliegue. Medir, poner el suelo un punto por debajo de lo medido, y que pruebas/correr.sh falle si baja.",
-      "check": "sh pruebas/correr.sh 2>&1 | grep -qiE 'cobertura|coverage' && grep -qE 'fail.?under|--cov|COBERTURA_MINIMA' pruebas/correr.sh",
+      "check": "sh pruebas/comprobar-cobertura.sh",
       "depende_de": [],
-      "hecha": false
+      "hecha": true,
+      "fecha": "2026-12-22",
+      "notas": "Cobertura de líneas y ramas en herramientas y servicios, incluidos subprocesos y ficheros sin tests. Medida 18,25%, suelo 17,25%. El check comprueba que la suite verde falla si la cobertura baja."
     },
     {
       "id": "p5",
@@ -79,7 +81,9 @@
       "depende_de": [
         "p1"
       ],
-      "hecha": false
+      "hecha": true,
+      "fecha": "2026-12-22",
+      "notas": "Suelo sobre app/logica.js (medido 97,98 lineas, 85,00 ramas, 95,45 funciones; suelo un punto por debajo). app.js y sw.js quedan declarados sin medir. Un app/*.js sin clasificar, o logica.js sin ningun test que lo cargue, ponen la suite en rojo; lo comprueba pruebas/comprobar-cobertura.sh."
     },
     {
       "id": "p6",

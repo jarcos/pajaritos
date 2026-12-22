@@ -1,0 +1,13 @@
+[run]
+branch = True
+source =
+    herramientas
+    services
+# Los tests del validador lanzan otro intérprete de Python.
+patch = subprocess
+
+[report]
+# Los servicios y las herramientas son guiones, sin __init__.py.
+include_namespace_packages = True
+precision = 2
+show_missing = True
