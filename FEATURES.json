@@ -113,7 +113,9 @@
       "porque": "p2 y p3 estuvieron rojas desde que se escribieron por un MODULE_NOT_FOUND, no por el estado del repo. comprobar-features.sh no lo vio: comprueba que un pendiente este rojo, no POR QUE esta rojo. Un check que no puede pasar nunca es tan inutil como uno que pasa siempre, y encima es invisible porque parece disciplina. Con un bucle desatendido esto es peor: la tarea se queda pendiente para siempre y el tablero dice que todo va bien.",
       "check": "grep -q \"estructural\\|MODULE_NOT_FOUND\\|command not found\" pruebas/comprobar-features.sh",
       "depende_de": [],
-      "hecha": false
+      "hecha": true,
+      "fecha": "2026-12-22",
+      "notas": "Un pendiente en rojo es ESTRUCTURAL si no parsea, si lanza una orden que no existe (se ve en la traza aunque la tuberia se trague el error) o si node recibe MODULE_NOT_FOUND sobre un directorio que existe, que fue lo de p2 y p3. Un fichero, script o modulo ausente sigue siendo un rojo legitimo. No detecta cualquier check imposible, solo estas tres familias. Tests en pruebas/python/test_comprobar_features.py, con sh y con dash."
     },
     {
       "id": "p9",
