@@ -1,12 +1,12 @@
 #!/bin/sh
-# Verifica el origen exactamente como lo verá cloudflared: desde la red `tunnel`,
+# Verifica el origen exactamente como lo verá cloudflared: desde la red `web-pajaritos`,
 # contra pajaritos-web:8080. Lo único que no se prueba aquí es el salto del
 # borde de Cloudflare, que depende de publicar la ruta del tunnel.
 export PATH=/usr/local/bin:$PATH
 B=http://pajaritos-web:8080
 IMG=nginx:1.27-alpine
 
-run() { docker run --rm --network tunnel $IMG sh -c "$1" 2>&1; }
+run() { docker run --rm --network web-pajaritos $IMG sh -c "$1" 2>&1; }
 
 echo "=== codigos de respuesta ==="
 run "for r in /healthz / /index.html /app.js /sw.js /manifest.webmanifest \

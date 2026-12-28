@@ -23,7 +23,7 @@ menos de 10, algo se está saltando la suite: eso es un falso verde, dilo.
 ## Lo que NO tienes que ejecutar
 
 **`herramientas/verificar.sh` no es la puerta.** Es un humo contra el
-contenedor ya desplegado en el NAS, desde dentro de la red `tunnel`. Necesita
+contenedor ya desplegado en el NAS, desde dentro de la red `web-pajaritos`. Necesita
 Docker y el NAS, tarda, y hace POST reales al endpoint de reportes. No lo
 lances para verificar un cambio local.
 

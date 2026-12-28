@@ -48,7 +48,7 @@ Corre lo mismo que el job `comprobar` de CI, más la suite:
 
 **No confundir con `herramientas/verificar.sh`**, que es otra cosa: un humo
 contra el contenedor **ya desplegado** en el NAS, lanzado desde dentro de la
-red `tunnel`. Necesita Docker y el NAS; no sirve como puerta antes del push.
+red `web-pajaritos`. Necesita Docker y el NAS; no sirve como puerta antes del push.
 
 ## Las trampas conocidas
 
@@ -70,7 +70,7 @@ red `tunnel`. Necesita Docker y el NAS; no sirve como puerta antes del push.
 - **La analítica de uso (Umami, 06-11-2026) depende de otro proyecto.** El
   script y los envíos van por `/u/` en nginx hacia `frienddraft-umami`, el
   Umami del NAS que montó FrienDraft (panel en umami.josearcos.me). Si ese
-  contenedor cambia de nombre o sale de la red `tunnel`, aquí sólo deja de
+  contenedor cambia de nombre o sale de la red `web-umami`, aquí sólo deja de
   medirse: el nombre se resuelve por variable precisamente para que un Umami
   caído no impida arrancar a nginx. Sólo se mide en pajaritos.josearcos.me
   (`data-domains`). `pruebas/python/test_analitica.py` fija todo esto.

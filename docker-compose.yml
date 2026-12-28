@@ -1,7 +1,9 @@
 # pajaritos.josearcos.me — guía de observación de aves, Marismas del Odiel
 #
 # Casa rules aplicadas (NEW-PROJECT-SETUP.md §0):
-#   - Solo pajaritos-web entra en la red externa `tunnel`.
+#   - Solo pajaritos-web entra en redes externas: `web-pajaritos` (cloudflared) y
+#     `web-umami` (para pasarle las estadísticas a Umami). Nunca en `tunnel`:
+#     desde el 28-12-2026 las webs no se alcanzan entre sí.
 #   - Ningún contenedor publica puertos de host (ver override para LAN/WireGuard).
 #   - Sin base de datos: no hay nada que exponer ni que auto-migrar.
 #   - Tags de imagen pinnados, nunca :latest.
@@ -16,7 +18,7 @@ services:
     image: nginx:1.27-alpine
     container_name: pajaritos-web
     restart: unless-stopped
-    networks: [tunnel, internal]
+    networks: [web-pajaritos, web-umami, internal]
     volumes:
       - ./nginx/pajaritos.conf:/etc/nginx/conf.d/default.conf:ro
       - ./nginx/cabeceras.conf:/etc/nginx/cabeceras.conf:ro
@@ -43,7 +45,7 @@ services:
     container_name: pajaritos-mareas
     restart: unless-stopped
     env_file: .env
-    networks: [internal]                   # NO en tunnel
+    networks: [internal]                   # sin red externa
     volumes:
       - pajaritos-datos:/datos
     environment:
@@ -60,7 +62,7 @@ services:
     container_name: pajaritos-api
     restart: unless-stopped
     env_file: .env
-    networks: [internal]                   # NO en tunnel
+    networks: [internal]                   # sin red externa
     volumes:
       # Volumen propio. `web` NO lo monta: la base de datos es físicamente
       # inalcanzable por HTTP, no depende de acertar con la config de nginx.
@@ -77,7 +79,9 @@ services:
       retries: 3
 
 networks:
-  tunnel:
+  web-pajaritos:
+    external: true          # ya existe, nunca recrear
+  web-umami:
     external: true          # ya existe, nunca recrear
   internal:
     driver: bridge

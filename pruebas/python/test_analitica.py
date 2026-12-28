@@ -2,7 +2,7 @@
 """
 Tests de la analítica de uso (Umami, 06-11-2026, pedido por José).
 
-Umami vive en el NAS (`frienddraft-umami`, en la red `tunnel`, panel en
+Umami vive en el NAS (`frienddraft-umami`, en la red `web-umami`, panel en
 umami.josearcos.me). Aquí se sirve desde el propio dominio, bajo `/u/`, por
 tres motivos que estos tests fijan:
 

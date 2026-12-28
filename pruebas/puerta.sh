@@ -5,7 +5,7 @@
 # Uso:  pruebas/puerta.sh
 #
 # No confundir con herramientas/verificar.sh, que es otra cosa: un humo
-# contra el contenedor YA DESPLEGADO en el NAS, desde la red `tunnel`.
+# contra el contenedor YA DESPLEGADO en el NAS, desde la red `web-pajaritos`.
 set -e
 
 raiz=$(cd "$(dirname "$0")/.." && pwd)
