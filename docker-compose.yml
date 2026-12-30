@@ -15,7 +15,7 @@ services:
   # ÚNICO contenedor público. Sirve estáticos y proxea /api al backend.
   # ─────────────────────────────────────────────────────────────────
   web:
-    image: nginx:1.27-alpine
+    image: nginx:1.30-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
     container_name: pajaritos-web
     restart: unless-stopped
     networks: [web-pajaritos, web-umami, internal]

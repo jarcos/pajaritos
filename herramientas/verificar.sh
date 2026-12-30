@@ -4,7 +4,7 @@
 # borde de Cloudflare, que depende de publicar la ruta del tunnel.
 export PATH=/usr/local/bin:$PATH
 B=http://pajaritos-web:8080
-IMG=nginx:1.27-alpine
+IMG=nginx:1.30-alpine
 
 run() { docker run --rm --network web-pajaritos $IMG sh -c "$1" 2>&1; }
 
