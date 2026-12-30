@@ -1,7 +1,7 @@
 {
  "version": "2026-08-17",
  "fuente": "60 especies de arranque · Aves de la ría de Huelva (Autoridad Portuaria de Huelva + SEO/BirdLife)",
- "nota": "La fenología marcada como 'verificado' procede de la matriz del plan de la guía. El resto entra como 'estimado' con presencia genérica y debe contrastarse con los barcharts de eBird de los hotspots del Odiel antes de darse por buena. · Las estimadas con patrón sólido llevan matriz derivada de los barcharts de eBird del Odiel (20/08/2026, herramientas/contrastar-fenologia.py). Siguen marcadas como estimadas a propósito: el barchart mide detectabilidad y la matriz del plan, abundancia. · Las estimadas con patrón sólido llevan matriz derivada de los barcharts de eBird del Odiel (21/08/2026, herramientas/contrastar-fenologia.py). Siguen marcadas como estimadas a propósito: el barchart mide detectabilidad y la matriz del plan, abundancia. · Las zonas Sierra y Andévalo se contrastaron el 30/12/2026 con los registros de eBird publicados en GBIF (2010-2026): entra la especie que llega al 3 % de los registros de la más vista de la zona. La lechuza común se queda por el atlas del MITECO, porque eBird casi no recoge nocturnas.",
+ "nota": "La fenología marcada como 'verificado' procede de la matriz del plan de la guía. El resto entra como 'estimado' con presencia genérica y debe contrastarse con los barcharts de eBird de los hotspots del Odiel antes de darse por buena. · Las estimadas con patrón sólido llevan matriz derivada de los barcharts de eBird del Odiel (20/08/2026, herramientas/contrastar-fenologia.py). Siguen marcadas como estimadas a propósito: el barchart mide detectabilidad y la matriz del plan, abundancia. · Las estimadas con patrón sólido llevan matriz derivada de los barcharts de eBird del Odiel (21/08/2026, herramientas/contrastar-fenologia.py). Siguen marcadas como estimadas a propósito: el barchart mide detectabilidad y la matriz del plan, abundancia. · Las zonas Sierra y Andévalo se contrastaron el 30/12/2026 con los registros de eBird publicados en GBIF (2010-2026): entra la especie que llega al 3 % de los registros de la más vista de la zona. La lechuza común se queda por el atlas del MITECO, porque eBird casi no recoge nocturnas. Con el mismo corte entraron ese día en Doñana chorlitejo grande, zampullín cuellinegro, correlimos común y correlimos tridáctilo; el chorlitejo patinegro (2,4 %) entró porque el MITECO lo da como reproductor en el parque.",
  "grupos": [
   {
    "id": "anatidas",
@@ -245,7 +245,8 @@
     "odiel",
     "piedras",
     "portil",
-    "palos-madres"
+    "palos-madres",
+    "donana"
    ],
    "tamano": "pequeno",
    "habitat": [
@@ -1359,7 +1360,8 @@
     "odiel",
     "piedras",
     "portil",
-    "palos-madres"
+    "palos-madres",
+    "donana"
    ],
    "tamano": "pequeno",
    "habitat": [
@@ -1420,7 +1422,8 @@
     "odiel",
     "piedras",
     "portil",
-    "palos-madres"
+    "palos-madres",
+    "donana"
    ],
    "tamano": "pequeno",
    "habitat": [
@@ -1537,7 +1540,8 @@
     "odiel",
     "piedras",
     "portil",
-    "palos-madres"
+    "palos-madres",
+    "donana"
    ],
    "tamano": "pequeno",
    "habitat": [
@@ -1657,7 +1661,8 @@
     "odiel",
     "piedras",
     "portil",
-    "palos-madres"
+    "palos-madres",
+    "donana"
    ],
    "tamano": "pequeno",
    "habitat": [

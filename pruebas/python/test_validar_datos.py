@@ -408,6 +408,14 @@ class ZonasDeInterior(unittest.TestCase):
     def test_donana_si_las_conserva(self):
         self.assertLessEqual(self.FUERA_DE_LA_SIERRA, self._en("donana"))
 
+    def test_donana_tiene_las_limicolas_y_el_zampullin_que_le_faltaban(self):
+        # Las dos últimas van justas en eBird (3,0 y 2,4 %); entran porque el
+        # MITECO las nombra entre las aves del parque.
+        self.assertLessEqual({
+            "charadrius-hiaticula", "podiceps-nigricollis", "calidris-alpina",
+            "calidris-alba", "charadrius-alexandrinus",
+        }, self._en("donana"))
+
 
 if __name__ == "__main__":
     unittest.main()
