@@ -329,3 +329,71 @@ test('una foto lista sin licencia, sin archivo o sin enlace a Commons NO se mues
 test('el estado manda: con todos los campos pero pendiente, no se muestra', () => {
   assert.strictEqual(L.fotoMostrable(Object.assign({}, FOTO, { estado: 'pendiente' })), false);
 });
+
+/* --- hoja de salida en papel (t41) -----------------------------------------
+   28 filas en un A4 y unas 50 especies esperables cada mes en el Odiel: hay
+   que elegir. Van las más probables, siempre quedan filas en blanco para lo
+   que nadie esperaba, y lo que no cabe se dice, no se calla. */
+
+const ave = (id, estado, extra = {}) =>
+  ({ id, meses: Array(12).fill(estado), zonas: ['odiel'], marea: 'indiferente', ...extra });
+
+test('hojaSalida imprime las más probables y conserva el orden de la guía', () => {
+  const esp = [ave('a', 1), ave('b', 2), ave('c', 1), ave('d', 3)];
+  const h = L.hojaSalida(esp, 0, 'odiel', { filas: 4, libres: 1 });
+  assert.deepStrictEqual(h.impresas.map(e => e.id), ['a', 'b', 'd']);
+  assert.deepStrictEqual(h.resto.map(e => e.id), ['c']);
+  assert.strictEqual(h.blancas, 1);
+});
+
+test('hojaSalida no pone la cría por delante de la máxima probabilidad', () => {
+  // El 3 dice «cría», no «más abundante que un 2».
+  const h = L.hojaSalida([ave('max', 2), ave('cria', 3)], 0, 'odiel', { filas: 2, libres: 1 });
+  assert.deepStrictEqual(h.impresas.map(e => e.id), ['max']);
+});
+
+test('hojaSalida deja sitio a las acuáticas cuando se le dice qué grupo cede', () => {
+  // En enero, petirrojo y urraca (2) echaban del Odiel a flamenco y espátula (1).
+  const esp = [ave('flamenco', 1, { grupo: 'flamencos' }), ave('aguja', 2, { grupo: 'limicolas' }),
+               ave('petirrojo', 2, { grupo: 'aves-terrestres' })];
+  const con = cede => L.hojaSalida(esp, 0, 'odiel', { filas: 3, libres: 1, cede }).impresas.map(e => e.id);
+  assert.deepStrictEqual(con('aves-terrestres'), ['flamenco', 'aguja']);
+  assert.deepStrictEqual(con(null), ['aguja', 'petirrojo']);
+});
+
+test('hojaSalida rellena con filas en blanco cuando hay pocas especies', () => {
+  const h = L.hojaSalida([ave('a', 1)], 0, 'odiel');
+  assert.strictEqual(h.impresas.length + h.blancas, 28);
+  assert.deepStrictEqual(h.resto, []);
+});
+
+test('hojaSalida no imprime especies sin fenología, ausentes ni de otra zona', () => {
+  const esp = [ave('sin', 1, { notaFenologia: 'x' }), ave('fuera', 0), ave('lejos', 2, { zonas: ['sierra'] })];
+  const h = L.hojaSalida(esp, 0, 'odiel');
+  assert.deepStrictEqual([h.impresas, h.resto, h.blancas], [[], [], 28]);
+});
+
+const conMareas = desfase => ({
+  zonas: [{ id: 'z', estacionMarea: 'huelva-5', desfaseMinutos: desfase }, { id: 'sierra', estacionMarea: null }],
+  mareas: { estaciones: { 'huelva-5': { dias: [{ fecha: '2026-12-31', eventos: [
+    { tipo: 'bajamar', local: '03:10', altura: 0.62 }, { tipo: 'pleamar', local: '09:20', altura: 3.1 }] }] } } },
+});
+
+test('mareaHoja escribe las mareas del día, con el desfase de la zona y diciéndolo', () => {
+  assert.strictEqual(L.mareaHoja(conMareas(0), '2026-12-31', 'z'), 'Baja 03:10 (0,6 m) · Plea 09:20 (3,1 m)');
+  assert.strictEqual(L.mareaHoja(conMareas(25), '2026-12-31', 'z'),
+    'Baja 03:35 (0,6 m) · Plea 09:45 (3,1 m) · desfase estimado +25 min');
+});
+
+test('mareaHoja calla si el día no está en la predicción o la zona no tiene marea', () => {
+  assert.strictEqual(L.mareaHoja(conMareas(0), '2027-03-01', 'z'), '');
+  // diaMarea caería en Huelva: una marea impresa para la Sierra sería inventada.
+  assert.strictEqual(L.mareaHoja(conMareas(0), '2026-12-31', 'sierra'), '');
+});
+
+test('mareaHoja no imprime como de hoy una marea que el desfase pasa a mañana', () => {
+  const e = conMareas(60);
+  e.mareas.estaciones['huelva-5'].dias[0].eventos = [
+    { tipo: 'pleamar', local: '17:30', altura: 3 }, { tipo: 'bajamar', local: '23:40', altura: 1 }];
+  assert.strictEqual(L.mareaHoja(e, '2026-12-31', 'z'), 'Plea 18:30 (3,0 m) · desfase estimado +60 min');
+});

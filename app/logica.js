@@ -126,6 +126,46 @@ var Logica = (function () {
     });
   }
 
+  /* --- hoja de salida en papel (t41) ------------------------------------- */
+
+  /** Qué va impreso en las filas de la hoja de un mes y una zona.
+   *
+   *  En el Odiel hay unas 50 esperables al mes y en el A4 caben 28 filas, así
+   *  que se eligen las más probables. `libres` reserva filas en blanco: lo que
+   *  más interesa anotar es justo lo que no estaba previsto. Lo que no cabe
+   *  sale en `resto` para que la hoja lo diga en vez de callarlo.
+   *
+   *  Máxima (2) y cría (3) pesan igual: el 3 dice qué está haciendo el ave, no
+   *  que haya más. `cede` es un grupo que sólo entra si sobra sitio: en la
+   *  marisma, las aves terrestres, que si no echan al flamenco al dorso.
+   *  Se imprimen en el orden de la guía, que es como se buscan con los
+   *  prismáticos en la otra mano. */
+  function hojaSalida(especies, mes, zid, { filas = 28, libres = 3, cede = null } = {}) {
+    const lista = esperables(especies, mes, zid);
+    const peso = e => (cede && e.grupo === cede ? 0 : Math.min(estadoMes(e, mes), 2));
+    const van = new Set(lista.slice().sort((a, b) => peso(b) - peso(a)).slice(0, filas - libres));
+    return {
+      impresas: lista.filter(e => van.has(e)),
+      resto: lista.filter(e => !van.has(e)),
+      blancas: filas - van.size,
+    };
+  }
+
+  /** Las mareas de un día en una línea, para la cabecera de la hoja. Cadena
+   *  vacía si no hay dato: en papel eso es una raya para escribir a mano.
+   *  Pregunta por la estación DECLARADA: `diaMarea` cae en Huelva, y una marea
+   *  impresa en la hoja de la Sierra sería inventada. */
+  function mareaHoja(estado, fecha, zid) {
+    if (!estacionDeclarada(estado, zonaId(estado.zonas, zid))) return '';
+    const d = diaMarea(estado, fecha, zid);
+    if (!d) return '';
+    // Con desfase, la última marea puede caer ya en el día siguiente.
+    const eventos = d.eventos.filter(e => e.min >= d.desfase).map(e =>
+      `${e.tipo === 'bajamar' ? 'Baja' : 'Plea'} ${e.local} (${e.altura.toFixed(1).replace('.', ',')} m)`);
+    if (d.desfase) eventos.push(`desfase estimado +${d.desfase} min`);
+    return eventos.join(' · ');
+  }
+
   /* --- filtros de la guía ------------------------------------------------ */
 
   /** Aplica los filtros de la guía. `omitir` salta UNO de ellos, y solo uno:
@@ -199,7 +239,7 @@ var Logica = (function () {
     dosD, minutos, zonaId, estadoMes, sinFenologia, procedenciaIdent,
     fotoMostrable, creditoFoto,
     estacionDe, estacionDeclarada, diaMarea, diasRestantes, proximaMarea,
-    esperables, aplicaFiltros,
+    esperables, aplicaFiltros, hojaSalida, mareaHoja,
   };
 })();
 

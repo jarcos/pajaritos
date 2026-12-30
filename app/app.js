@@ -941,6 +941,109 @@ $('#fichero-importar').addEventListener('change', async ev => {
   ev.target.value = '';
 });
 
+/* --- hoja de salida en papel (t41) ----------------------------------------
+   Los mismos campos que el cuaderno de pantalla (especie, número, plumaje,
+   nota) para que una salida anotada a mano se pueda pasar luego sin traducir. */
+const MIRAR = ['¿Qué está haciendo el bando cuando pasa el aguilucho?',
+               '¿Qué has oído antes de verlo?', '¿Qué has olido o notado?'];
+const MIRAR_MAREA = '¿Cuánto tarda la marea en cubrir el fango?';
+// Los seis ejes de identificación de la guía de SEO/BirdLife.
+const EJES = ['Tamaño (comparado con…)', 'Hábitat', 'Época', 'Conducta', 'Proporciones', 'Marcas y canto'];
+
+function pautado() {
+  return el('div', { style: 'position:absolute;inset:0', html:
+    '<svg aria-hidden="true"><defs><pattern id="puntos" width="5mm" height="5mm" patternUnits="userSpaceOnUse">'
+    + '<circle cx="2.5mm" cy="2.5mm" r=".18mm" fill="#888"/></pattern></defs>'
+    + '<rect width="100%" height="100%" fill="url(#puntos)"/></svg>' });
+}
+const croquisPapel = txt => el('div', { class: 'croquis' }, pautado(), el('span', { class: 'et', text: txt }));
+
+/** Lo mismo para la hoja y para el resumen: si se calculara dos veces, un día
+ *  dirían cosas distintas. En zonas con marea ceden las aves terrestres. */
+function hojaDe(fecha, zid) {
+  return Logica.hojaSalida(E.especies, Number(fecha.slice(5, 7)) - 1, zid,
+    { cede: Logica.estacionDeclarada(E, zonaId(zid)) ? 'aves-terrestres' : null });
+}
+function pintarPapel(fecha, zid, pid) {
+  const z = zonaId(zid), p = E.puntos.find(x => x.id === pid);
+  const mes = Number(fecha.slice(5, 7)) - 1;
+  const h = hojaDe(fecha, zid);
+  const marea = Logica.mareaHoja(E, fecha, zid);
+  const conMarea = !!Logica.estacionDeclarada(E, z);
+  const dato = (et, v = '', cls = '') => el('div', { class: 'dato ' + cls },
+    el('span', { class: 'et', text: et }), el('b', { text: v }));
+  const cab = n => el('header', {}, el('b', { text: `Hoja de salida · ${z.nombre}` }),
+    el('span', { text: `${cap(MESES[mes])} ${fecha.slice(0, 4)} · cara ${n} de 2` }));
+  const fila = nombre => el('tr', {}, el('td', {}, el('i', { class: 'caja' })),
+    el('td', { text: nombre }), el('td'), el('td'), el('td'));
+
+  const uno = el('section', { class: 'cara' }, cab(1),
+    el('div', { class: 'datos' },
+      dato('Fecha', fecha.split('-').reverse().join('/')), dato('Hora inicio / fin'),
+      dato('Observatorio', p ? p.nombre : '', 'ancho'),
+      conMarea ? dato('Marea', marea, 'todo') : null,
+      dato('Viento'), dato('Cielo · visibilidad'), dato('Temperatura'),
+      dato('Observadores', Pref.leer('observador', ''))),
+    el('table', {},
+      el('colgroup', {}, ...['7mm', '52mm', '20mm', '24mm', 'auto'].map(w => el('col', { style: `width:${w}` }))),
+      el('thead', {}, el('tr', {}, ...['', 'Especie', 'N.º', 'Plumaje', 'Conducta / notas']
+        .map(t => el('th', { text: t })))),
+      el('tbody', {}, ...h.impresas.map(e => fila(e.nombre)), ...Array.from({ length: h.blancas }, () => fila('')))),
+    croquisPapel('Croquis · silueta, proporciones, marcas de color'),
+    el('div', { class: 'pie', text: `${h.impresas.length} especies de las ${h.impresas.length + h.resto.length} esperables en ${MESES[mes]}`
+      + `${h.resto.length ? '; las demás, al dorso' : ''}. «~» delante del número si es estimado. ${marea ? 'Mareas: Puertos del Estado. ' : ''}pajaritos.josearcos.me` }));
+
+  const raya = (t = '') => el('div', { class: 'raya' }, t ? el('span', { class: 'et', text: t }) : null);
+  const dos = el('section', { class: 'cara' }, cab(2),
+    h.resto.length ? el('div', {}, el('span', { class: 'et', text: 'También esperables este mes' }),
+      el('div', { class: 'otras' }, ...h.resto.map(e => el('div', {}, el('i', { class: 'caja' }), ' ' + e.nombre)))) : null,
+    el('div', {}, el('span', { class: 'et', text: 'Ave no identificada · dibuja primero, busca en la guía después' }),
+      el('div', { class: 'nid', style: 'margin-top:1.5mm' },
+        ...[1, 2].map(() => el('div', {}, croquisPapel('Croquis'), ...EJES.map(e => raya(e)))))),
+    el('div', {}, el('span', { class: 'et', text: 'Mirar, no solo contar' }),
+      ...[...MIRAR, ...(conMarea ? [MIRAR_MAREA] : [])].map(q => el('div', { class: 'raya' }, q))),
+    el('div', { class: 'notas' }, el('span', { class: 'et', text: 'Notas libres' }), ...Array.from({ length: 24 }, () => raya())));
+
+  const papel = vaciar($('#papel'));
+  papel.append(uno, dos);
+  document.body.classList.add('con-papel');
+}
+
+function puntosImprimir() {
+  const sel = vaciar($('#hi-punto'));
+  sel.append(el('option', { value: '', text: 'Sin elegir (se escribe a mano)' }));
+  E.puntos.filter(p => p.zona === $('#hi-zona').value)
+    .forEach(p => sel.append(el('option', { value: p.id, text: p.nombre })));
+  resumenImprimir();
+}
+function resumenImprimir() {
+  const f = $('#hi-fecha').value, zid = $('#hi-zona').value;
+  $('#hi-ok').disabled = !f;
+  if (!f) { $('#hi-resumen').textContent = 'Elige una fecha.'; return; }
+  const h = hojaDe(f, zid);
+  const marea = !Logica.estacionDeclarada(E, zonaId(zid)) ? 'Zona sin marea.'
+    : Logica.mareaHoja(E, f, zid) ? 'Con las mareas de ese día.'
+    : 'Ese día no está en las mareas descargadas: el hueco sale en blanco.';
+  $('#hi-resumen').textContent = `${h.impresas.length} especies impresas y ${h.blancas} filas en blanco. ${marea}`;
+}
+$('#btn-hoja').addEventListener('click', () => {
+  $('#hi-fecha').value = ahoraLocal().fecha;
+  const sel = vaciar($('#hi-zona'));
+  E.zonas.forEach(z => sel.append(el('option', { value: z.id, text: z.nombre })));
+  sel.value = (zonaId(Pref.leer('zona', 'odiel')) || E.zonas[0]).id;
+  puntosImprimir();
+  abrirHoja('h-imprimir');
+});
+$('#hi-zona').addEventListener('change', puntosImprimir);
+$('#hi-fecha').addEventListener('input', resumenImprimir);
+$('#hi-ok').addEventListener('click', () => {
+  pintarPapel($('#hi-fecha').value, $('#hi-zona').value, $('#hi-punto').value);
+  cerrarHoja();
+  // El papel no se borra al terminar: iOS avisa de «afterprint» antes de haber
+  // compuesto la vista previa, y saldría en blanco.
+  window.print();
+});
+
 /* --- ave sin identificar (croquis) ---------------------------------------- */
 const RASGOS = ['Limícola', 'Rapaz', 'Anátida', 'Gaviota', 'Garza', 'Paseriforme',
                 'Pequeña', 'Mediana', 'Grande', 'En el agua', 'En el fango', 'En vuelo',
