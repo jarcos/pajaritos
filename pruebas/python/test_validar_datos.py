@@ -365,6 +365,33 @@ class ValidarFotos(unittest.TestCase):
         self.assertIn("pendiente", r.stderr)
 
 
+class CalendarioPorZona(unittest.TestCase):
+    """`mesesPorZona` manda sobre `meses`: si está mal, la app miente sólo en
+    esa zona, que es donde menos se mira."""
+
+    def _correr(self, por_zona):
+        def mutar(d):
+            d["especies.json"]["especies"][0]["mesesPorZona"] = por_zona
+        with escenario(mutar) as e:
+            return e.correr()
+
+    def test_un_calendario_bien_formado_pasa(self):
+        r = self._correr({"odiel": [0, 1, 2, 3] * 3})
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_meses_de_menos_o_estados_inventados(self):
+        for malo in ([1] * 11, [1] * 11 + [4], [1] * 11 + ["1"], "111111111111", [True] * 12):
+            with self.subTest(malo=malo):
+                r = self._correr({"odiel": malo})
+                self.assertEqual(r.returncode, 1)
+                self.assertIn("mesesPorZona", r.stderr)
+
+    def test_zona_en_la_que_la_especie_no_esta(self):
+        r = self._correr({"sierra": [1] * 12})
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("sierra", r.stderr)
+
+
 class DatosRealesDelRepo(unittest.TestCase):
     """Los datos que hay ahora mismo en `app/datos/` tienen que pasar."""
 
@@ -415,6 +442,16 @@ class ZonasDeInterior(unittest.TestCase):
             "charadrius-hiaticula", "podiceps-nigricollis", "calidris-alpina",
             "calidris-alba", "charadrius-alexandrinus",
         }, self._en("donana"))
+
+    def test_el_calendario_de_verano_no_es_el_del_odiel(self):
+        # Hasta t61 el petirrojo faltaba en la Sierra de mayo a agosto y el
+        # milano real en Doñana de abril a septiembre, donde cría.
+        datos = json.loads((RAIZ / "app/datos/especies.json").read_text(encoding="utf-8"))
+        por_id = {e["id"]: e for e in datos["especies"]}
+        peti = por_id["erithacus-rubecula"].get("mesesPorZona", {})
+        milano = por_id["milvus-milvus"].get("mesesPorZona", {})
+        self.assertTrue(all(peti.get("sierra", [0])))
+        self.assertTrue(all(milano.get("donana", [0])))
 
 
 if __name__ == "__main__":

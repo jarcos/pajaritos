@@ -132,6 +132,19 @@ def main() -> int:
         fallos.append(f"nombres científicos desfasados respecto al campo "
                       f"`vigente` de sinonimos.json ({len(viejos)}): " + " · ".join(viejos))
 
+    # 5b · calendario por zona
+    # Manda sobre `meses` en su zona, así que un mes de menos descuadra el año
+    # entero y una zona mal escrita deja el ajuste sin efecto y sin aviso.
+    for e in especies["especies"]:
+        for zid, meses in (e.get("mesesPorZona") or {}).items():
+            if zid not in (e.get("zonas") or []):
+                fallos.append(f"{rotulo(e)}: mesesPorZona de «{zid}», donde la "
+                              f"especie no está registrada")
+            if not isinstance(meses, list) or len(meses) != 12 \
+                    or any(type(m) is not int or not 0 <= m <= 3 for m in meses):
+                fallos.append(f"{rotulo(e)}: mesesPorZona de «{zid}» no son doce "
+                              f"estados de 0 a 3")
+
     # 6 · procedencia del texto de identificación
     # Las de WEB se cotejan contra una página concreta, y sin su enlace nadie
     # puede repetir el cotejo.

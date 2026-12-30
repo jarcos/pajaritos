@@ -227,20 +227,23 @@ const sinFenologia = Logica.sinFenologia;
 function esperables(mes, zid, marea) { return Logica.esperables(E.especies, mes, zid, marea); }
 
 /* --- fragmentos reutilizables --------------------------------------------- */
-function fenMini(esp) {
+function fenMini(esp, zid = null) {
   // Sin dato no se dibuja nada. Doce barras iguales no dicen «no sé»: dicen
   // «está los doce meses», que para un colimbo chico es falso y además
   // contradice al texto de su propia ficha. Un hueco es más honesto que un
   // gráfico verosímil, y deja el sitio ocupado para que la lista no baile.
   const f = el('div', { class: 'fen mini', 'aria-hidden': 'true' });
   if (esp.notaFenologia) { f.classList.add('sin-dato'); return f; }
-  esp.meses.forEach(m => f.append(el('i', { dataset: { m: String(m) } })));
-  if (esp.confianza !== 'verificado') { f.style.opacity = '.55'; }
+  const cal = Logica.calendario(esp, zid);
+  cal.meses.forEach(m => f.append(el('i', { dataset: { m: String(m) } })));
+  if (!cal.verificado) { f.style.opacity = '.55'; }
   return f;
 }
 function etEstatus(esp) { return esp.estatus.join(' + '); }
 
-function filaEspecie(esp, { conMas = false, alPulsar = null } = {}) {
+/** `zid` es la zona de la lista: la miniatura y la ficha que se abre desde ella
+ *  tienen que enseñar el mismo calendario con el que se eligió la especie. */
+function filaEspecie(esp, { conMas = false, alPulsar = null, zid = null } = {}) {
   const cont = el('button', { class: 'fila', type: 'button' });
   const hayFoto = Logica.fotoMostrable(esp.foto);
   const mini = el('div', { class: 'miniatura' + (hayFoto ? '' : ' pend') },
@@ -249,8 +252,8 @@ function filaEspecie(esp, { conMas = false, alPulsar = null } = {}) {
   const txt = el('div', { class: 'txt' },
     el('span', { class: 'nom', text: esp.nombre }),
     el('span', { class: 'sci' }, esp.cientifico, ' · ', el('span', { class: 'est', text: etEstatus(esp) })));
-  cont.append(mini, txt, fenMini(esp));
-  cont.addEventListener('click', () => (alPulsar || abrirFicha)(esp));
+  cont.append(mini, txt, fenMini(esp, zid));
+  cont.addEventListener('click', () => (alPulsar || abrirFicha)(esp, zid));
   if (!conMas) return cont;
   const caja = el('div', { class: 'fila', style: 'padding:0;border:none;min-height:0' });
   cont.style.borderBottom = 'none';
@@ -304,13 +307,13 @@ function pintarHoy() {
 
   // --- probabilidad y destacadas
   const esp = esperables(a.mes, zid, null);
-  const alta = esp.filter(e => estadoMes(e, a.mes) >= 2);
-  const cria = esp.filter(e => estadoMes(e, a.mes) === 3);
+  const alta = esp.filter(e => estadoMes(e, a.mes, zid) >= 2);
+  const cria = esp.filter(e => estadoMes(e, a.mes, zid) === 3);
   $('#hoy-n').textContent = alta.length;
   $('#hoy-n-sub').textContent = `de ${E.especies.length} en la guía · ${cria.length} en cría`;
   const lista = vaciar($('#hoy-destacadas'));
   alta.slice().sort((x, y) => Logica.fotoMostrable(y.foto) - Logica.fotoMostrable(x.foto))
-      .slice(0, 4).forEach(e => lista.append(filaEspecie(e)));
+      .slice(0, 4).forEach(e => lista.append(filaEspecie(e, { zid })));
   if (!alta.length) lista.append(el('p', { class: 'proc', text: 'Nada con probabilidad alta este mes en esta zona.' }));
 }
 
@@ -372,7 +375,7 @@ function pintarGuia() {
     const sec = el('div', { class: 'grupo' },
       el('h2', {}, el('b', { text: g.nombre }), el('span', { text: String(dentro.length) })));
     const lista = el('div', { class: 'lista' });
-    dentro.forEach(e => lista.append(filaEspecie(e, { conMas: !!E.salida })));
+    dentro.forEach(e => lista.append(filaEspecie(e, { conMas: !!E.salida, zid: E.filtros.zona })));
     sec.append(lista);
     cont.append(sec);
   });
@@ -460,8 +463,9 @@ $$('.capa').forEach(c => { const a = $('[data-arrastre]', c); if (a) arrastrable
 
 /* --- ficha de especie ----------------------------------------------------- */
 let fichaActual = null;
-function abrirFicha(esp) {
+function abrirFicha(esp, zid = null) {
   fichaActual = esp;
+  zid = zid || (E.salida && E.salida.zona) || Pref.leer('zona', 'odiel');
   $('#cf-nom').textContent = esp.nombre;
   $('#cf-sci').textContent = `${esp.cientifico} · ${etEstatus(esp)}`;
 
@@ -493,7 +497,8 @@ function abrirFicha(esp) {
     $('#cf-propon').classList.add('oculto');
   }
 
-  const verificado = esp.confianza === 'verificado';
+  const cal = Logica.calendario(esp, zid, (zonaId(zid) || {}).nombre || zid);
+  const verificado = cal.verificado;
   const sinDato = !!esp.notaFenologia;
   $('#cf-fencaja').classList.toggle('estimada', !verificado);
   $('#cf-fencaja').classList.toggle('sin-dato', sinDato);
@@ -505,12 +510,10 @@ function abrirFicha(esp) {
   // una. Se prefirió a un tercer estado visual: la barra ya codifica cuatro
   // estados por altura y trama, y tres niveles de confianza encima son doce
   // combinaciones que aprender para leerla con el sol de cara.
-  $('#cf-fenfuente').textContent = verificado
-    ? 'Matriz transcrita del plan de la guía.'
-    : (esp.fuenteFenologia || esp.notaFenologia || 'Presencia genérica, sin datos.');
+  $('#cf-fenfuente').textContent = cal.fuente;
   const fen = vaciar($('#cf-fen'));
   const mesHoy = ahoraLocal().mes;
-  if (!sinDato) esp.meses.forEach((m, i) => fen.append(el('i', {
+  if (!sinDato) cal.meses.forEach((m, i) => fen.append(el('i', {
     dataset: { m: String(m) }, title: `${cap(MESES[i])}: ${['ausente', 'presente', 'máxima probabilidad', 'época de cría'][m]}`,
     style: i === mesHoy ? 'outline:2px solid var(--azul);outline-offset:1px' : null,
   })));
@@ -526,7 +529,7 @@ function abrirFicha(esp) {
   $('#cf-confsec').classList.toggle('oculto', !esp.confusiones.length);
   esp.confusiones.forEach(c => {
     const otra = porId(c.especie);
-    conf.append(el('button', { class: 'conf', type: 'button', onclick: () => otra && abrirFicha(otra) },
+    conf.append(el('button', { class: 'conf', type: 'button', onclick: () => otra && abrirFicha(otra, zid) },
       el('div', { class: 'txt' },
         el('span', { class: 'nom', text: otra ? otra.nombre : c.especie }),
         el('span', { class: 'cl', text: c.clave })),
@@ -594,8 +597,8 @@ function abrirZona(z) {
 
   const es = vaciar($('#cz-esp'));
   const mes = ahoraLocal().mes;
-  esperables(mes, z.id, null).filter(e => estadoMes(e, mes) >= 2).slice(0, 6)
-    .forEach(e => es.append(filaEspecie(e)));
+  esperables(mes, z.id, null).filter(e => estadoMes(e, mes, z.id) >= 2).slice(0, 6)
+    .forEach(e => es.append(filaEspecie(e, { zid: z.id })));
   abrirCapa('c-zona');
 }
 $('#cz-salida').addEventListener('click', () => {
@@ -729,7 +732,7 @@ function pintarCurso() {
   if (E.vista === 'anotadas') lista = s.avistamientos.filter(x => x.n > 0).map(x => porId(x.especie)).filter(Boolean);
   else if (E.vista === 'todas') lista = E.especies;
   else lista = esperables(a.mes, s.zona, s.marea ? s.marea.fase : null)
-                 .sort((x, y) => estadoMes(y, a.mes) - estadoMes(x, a.mes));
+                 .sort((x, y) => estadoMes(y, a.mes, s.zona) - estadoMes(x, a.mes, s.zona));
 
   // Lo ya anotado sube arriba para no perderlo de vista.
   const puestos = new Set(s.avistamientos.filter(x => x.n > 0).map(x => x.especie));

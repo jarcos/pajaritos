@@ -10,12 +10,12 @@
 */
 // Al cambiar V se purgan las cachés viejas en `activate`. Súbelo siempre que
 // cambie la lista de abajo o la versión de app.js.
-const V = 'odiel-v19';
+const V = 'odiel-v20';
 // El mapa vive en su propia caché, sin versión: son 41 MB que el usuario ha
 // descargado a mano y no se tiran por subir V. `activate` la deja en paz.
 const C_MAPA = 'odiel-mapa';
 const ARMAZON = [
-  './', 'index.html', 'logica.js?v=2026-12-30b', 'app.js?v=2026-12-30b',
+  './', 'index.html', 'logica.js?v=2026-12-30c', 'app.js?v=2026-12-30c',
   'manifest.webmanifest', 'icono.svg',
   'datos/especies.json', 'datos/zonas.json', 'datos/puntos.geojson', 'datos/sinonimos.json',
   // El motor del mapa entra en la precarga a propósito: 388 KB comprimidos que

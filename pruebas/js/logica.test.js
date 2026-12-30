@@ -397,3 +397,54 @@ test('mareaHoja no imprime como de hoy una marea que el desfase pasa a mañana',
     { tipo: 'pleamar', local: '17:30', altura: 3 }, { tipo: 'bajamar', local: '23:40', altura: 1 }];
   assert.strictEqual(L.mareaHoja(e, '2026-12-31', 'z'), 'Plea 18:30 (3,0 m) · desfase estimado +60 min');
 });
+
+/* --- calendario por zona (t61) ---------------------------------------------
+   Los meses del Odiel no valen en toda la provincia: el petirrojo falta en la
+   marisma en verano y en la Sierra está todo el año. */
+
+const PETI = ave('peti', 0, { zonas: ['odiel', 'sierra', 'andevalo'], grupo: 'g', tamano: 'pequeno',
+  mesesPorZona: { sierra: Array(12).fill(1) } });
+
+test('estadoMes usa el calendario de la zona y, si no lo hay, el general', () => {
+  assert.strictEqual(L.estadoMes(PETI, 5, 'sierra'), 1);
+  assert.strictEqual(L.estadoMes(PETI, 5, 'andevalo'), 0);
+  assert.strictEqual(L.estadoMes(PETI, 5), 0);
+  assert.strictEqual(L.estadoMes(ave('x', 2), 5, 'sierra'), 2);
+});
+
+test('esperables y la hoja dan el ave donde está ese mes, no donde falta', () => {
+  assert.deepStrictEqual(L.esperables([PETI], 5, 'sierra').map(e => e.id), ['peti']);
+  assert.deepStrictEqual(L.esperables([PETI], 5, 'odiel'), []);
+  assert.strictEqual(L.hojaSalida([PETI], 5, 'sierra').impresas.length, 1);
+});
+
+test('hojaSalida ordena con la probabilidad de la zona, no con la del Odiel', () => {
+  const local = ave('local', 1, { zonas: ['sierra'], mesesPorZona: { sierra: Array(12).fill(2) } });
+  const h = L.hojaSalida([ave('otra', 1, { zonas: ['sierra'] }), local], 0, 'sierra', { filas: 2, libres: 1 });
+  assert.deepStrictEqual(h.impresas.map(e => e.id), ['local']);
+});
+
+test('aplicaFiltros mira el mes en la zona filtrada, y en la general si se omite la zona', () => {
+  const f = { ...VACIO, mes: 5, zona: 'sierra' };
+  assert.strictEqual(L.aplicaFiltros([PETI], f).length, 1);
+  assert.strictEqual(L.aplicaFiltros([PETI], { ...f, zona: 'odiel' }).length, 0);
+  assert.strictEqual(L.aplicaFiltros([PETI], f, 'zona').length, 0);
+});
+
+test('calendario: un ajuste por zona no se presenta como verificado ni como del Odiel', () => {
+  const esp = { ...PETI, confianza: 'verificado' };
+  const sierra = L.calendario(esp, 'sierra', 'Sierra');
+  assert.deepStrictEqual(sierra.meses, Array(12).fill(1));
+  assert.strictEqual(sierra.verificado, false);
+  assert.match(sierra.fuente, /Sierra.*eBird/);
+  const otra = L.calendario(esp, 'andevalo', 'El Andévalo');
+  assert.strictEqual(otra.verificado, true);
+  assert.match(otra.fuente, /plan de la guía.*calendario del Odiel/);
+  assert.doesNotMatch(L.calendario(esp, 'odiel', 'Marismas del Odiel').fuente, /calendario del Odiel/);
+});
+
+test('calendario: sin fenología sigue diciendo que no se sabe', () => {
+  const c = L.calendario(ave('m', 1, { notaFenologia: 'No sale en ningún punto.' }), 'sierra', 'Sierra');
+  assert.strictEqual(c.fuente, 'No sale en ningún punto.');
+  assert.strictEqual(c.verificado, false);
+});

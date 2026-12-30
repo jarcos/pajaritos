@@ -130,6 +130,9 @@ avistamiento**. Hoy vive mezclado con el DOM dentro de `app.js`.
 
 - `estacionDe`, `diaMarea`, `diasRestantes`, `proximaMarea` — mareas.
 - `estadoMes`, `sinFenologia`, `esperables` — fenología y probabilidad.
+- `calendario` y el tercer argumento de `estadoMes` — `meses` es el calendario del
+  Odiel; `mesesPorZona` lo corrige donde no vale. Pasa siempre la zona: sin ella
+  el petirrojo desaparece de la Sierra en verano.
 - `aplicaFiltros` — selección.
 
 Ninguna de esas funciones toca el DOM: son puras y son lo que de verdad tiene

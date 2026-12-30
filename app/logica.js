@@ -30,13 +30,37 @@ var Logica = (function () {
 
   const zonaId = (zonas, id) => (zonas || []).find(z => z.id === id);
 
-  const estadoMes = (esp, mes) => esp.meses[mes] ?? 0;
+  /* `meses` es el calendario del Odiel. En el interior y en Doñana algunas
+     aves están en meses en que allí faltan, y al revés: ésas llevan su matriz
+     en `mesesPorZona` (t61). Sin matriz propia, o sin zona, vale la general. */
+  const mesesPropios = (esp, zid) => (esp.mesesPorZona && esp.mesesPorZona[zid]) || null;
+  const mesesDe = (esp, zid) => mesesPropios(esp, zid) || esp.meses;
+  const estadoMes = (esp, mes, zid = null) => mesesDe(esp, zid)[mes] ?? 0;
 
   /* Una especie sin fenología tiene doce unos en `meses`, y eso NO significa
      «está todo el año»: significa «no se sabe». Colarla en una afirmación
      sobre un mes concreto es inventarse el dato. Por esto se quitó el gráfico
      de las fichas sin fenología, y por lo mismo se filtra aquí. */
   const sinFenologia = esp => !!esp.notaFenologia;
+
+  /** Lo que pinta la ficha: los meses de la zona, si son dato verificado y de
+   *  dónde salen. La matriz por zona sólo corrige presencia y ausencia con
+   *  eBird, así que nunca se da por verificada aunque la general lo esté. Y
+   *  cuando se enseña la del Odiel en otra zona, se dice. */
+  function calendario(esp, zid, nombreZona) {
+    const verificado = esp.confianza === 'verificado';
+    if (sinFenologia(esp)) return { meses: esp.meses, verificado, fuente: esp.notaFenologia };
+    const propios = mesesPropios(esp, zid);
+    if (propios) {
+      return { meses: propios, verificado: false,
+        fuente: `Calendario de ${nombreZona}: presencia según los registros de eBird en GBIF `
+              + '(2010-2026); la máxima y la cría son las del Odiel. Es una estimación.' };
+    }
+    const fuente = verificado ? 'Matriz transcrita del plan de la guía.'
+      : (esp.fuenteFenologia || 'Presencia genérica, sin datos.');
+    const prestado = zid && zid !== 'odiel' ? ` En ${nombreZona} se usa el calendario del Odiel.` : '';
+    return { meses: esp.meses, verificado, fuente: fuente + prestado };
+  }
 
   /* --- mareas ----------------------------------------------------------- */
 
@@ -119,7 +143,7 @@ var Logica = (function () {
   function esperables(especies, mes, zid, marea) {
     return (especies || []).filter(e => {
       if (sinFenologia(e)) return false;
-      if (estadoMes(e, mes) < 1) return false;
+      if (estadoMes(e, mes, zid) < 1) return false;
       if (zid && !e.zonas.includes(zid)) return false;
       if (marea && marea !== 'indiferente' && e.marea !== 'indiferente' && e.marea !== marea) return false;
       return true;
@@ -142,7 +166,7 @@ var Logica = (function () {
    *  prismáticos en la otra mano. */
   function hojaSalida(especies, mes, zid, { filas = 28, libres = 3, cede = null } = {}) {
     const lista = esperables(especies, mes, zid);
-    const peso = e => (cede && e.grupo === cede ? 0 : Math.min(estadoMes(e, mes), 2));
+    const peso = e => (cede && e.grupo === cede ? 0 : Math.min(estadoMes(e, mes, zid), 2));
     const van = new Set(lista.slice().sort((a, b) => peso(b) - peso(a)).slice(0, filas - libres));
     return {
       impresas: lista.filter(e => van.has(e)),
@@ -173,9 +197,10 @@ var Logica = (function () {
    *  número que de verdad sale de contar. */
   function aplicaFiltros(especies, filtros, omitir = null) {
     const f = filtros || {};
+    const zid = omitir === 'zona' ? null : f.zona;   // sin zona, el mes se mira en la matriz general
     return (especies || []).filter(e => {
       if (f.mes !== null && f.mes !== undefined && omitir !== 'mes'
-          && (sinFenologia(e) || estadoMes(e, f.mes) < 1)) return false;
+          && (sinFenologia(e) || estadoMes(e, f.mes, zid) < 1)) return false;
       if (f.zona && omitir !== 'zona' && !e.zonas.includes(f.zona)) return false;
       if (f.marea && omitir !== 'marea' && f.marea !== 'indiferente'
           && e.marea !== 'indiferente' && e.marea !== f.marea) return false;
@@ -236,7 +261,7 @@ var Logica = (function () {
   }
 
   return {
-    dosD, minutos, zonaId, estadoMes, sinFenologia, procedenciaIdent,
+    dosD, minutos, zonaId, estadoMes, calendario, sinFenologia, procedenciaIdent,
     fotoMostrable, creditoFoto,
     estacionDe, estacionDeclarada, diaMarea, diasRestantes, proximaMarea,
     esperables, aplicaFiltros, hojaSalida, mareaHoja,
