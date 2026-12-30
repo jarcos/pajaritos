@@ -375,5 +375,39 @@ class DatosRealesDelRepo(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
 
 
+# ── Los datos reales ──────────────────────────────────────────────────────
+
+class ZonasDeInterior(unittest.TestCase):
+    """Hasta el 30-12-2026 la Sierra, el Andévalo y Doñana compartían la misma
+    lista de 35 especies, y la app daba flamenco y avoceta como esperables en
+    la Sierra de Aracena. Fuera queda lo que no llega al 3 % de los registros
+    de eBird (GBIF, 2010-2026) de la especie más vista de cada zona."""
+
+    FUERA_DE_LAS_DOS = {
+        "egretta-garzetta", "platalea-leucorodia", "phoenicopterus-roseus",
+        "pandion-haliaetus", "recurvirostra-avosetta", "limosa-limosa",
+        "tringa-totanus", "chroicocephalus-ridibundus", "larus-fuscus",
+        "larus-michahellis",
+    }
+    FUERA_DE_LA_SIERRA = FUERA_DE_LAS_DOS | {
+        "circus-aeruginosus", "gallinula-chloropus", "himantopus-himantopus",
+        "actitis-hypoleucos", "tringa-nebularia", "motacilla-flava",
+    }
+
+    @staticmethod
+    def _en(zona: str) -> set[str]:
+        datos = json.loads((RAIZ / "app/datos/especies.json").read_text(encoding="utf-8"))
+        return {e["id"] for e in datos["especies"] if zona in e["zonas"]}
+
+    def test_la_sierra_no_hereda_las_aves_de_marisma(self):
+        self.assertEqual(self._en("sierra") & self.FUERA_DE_LA_SIERRA, set())
+
+    def test_el_andevalo_no_hereda_las_aves_de_estuario(self):
+        self.assertEqual(self._en("andevalo") & self.FUERA_DE_LAS_DOS, set())
+
+    def test_donana_si_las_conserva(self):
+        self.assertLessEqual(self.FUERA_DE_LA_SIERRA, self._en("donana"))
+
+
 if __name__ == "__main__":
     unittest.main()
