@@ -448,3 +448,39 @@ test('calendario: sin fenología sigue diciendo que no se sabe', () => {
   assert.strictEqual(c.fuente, 'No sale en ningún punto.');
   assert.strictEqual(c.verificado, false);
 });
+
+/* --- nombres del mapa (t57) ------------------------------------------------
+   MapLibre dibuja las letras con la fuente del sistema si el estilo no lleva
+   `glyphs`: cero KB y funciona sin red. Aquí se fija qué se rotula y cuándo. */
+
+const TINTAS = { agua: '#00f', texto: '#222', paraje: '#030', halo: '#fff' };
+const rotulo = id => L.rotulosMapa(TINTAS).find(c => c.id === id);
+
+test('rotulosMapa: todas son capas de texto con nombre, fuente del sistema y halo', () => {
+  const capas = L.rotulosMapa(TINTAS);
+  assert.ok(capas.length >= 4);
+  capas.forEach(c => {
+    assert.strictEqual(c.type, 'symbol');
+    assert.strictEqual(c.source, 'basemap');
+    assert.deepStrictEqual(c.layout['text-field'], ['get', 'name']);
+    assert.strictEqual(c.layout['text-font'].at(-1), 'system-ui');
+    assert.strictEqual(c.paint['text-halo-color'], '#fff');
+  });
+});
+
+test('rotulosMapa: nada de comercios, polígonos ni campings', () => {
+  const kinds = JSON.stringify(L.rotulosMapa(TINTAS).map(c => c.filter));
+  ['industrial', 'camp_site', 'mall', 'golf_course', 'administrative', 'neighbourhood']
+    .forEach(k => assert.ok(!kinds.includes(`"${k}"`), `se rotula ${k}`));
+  assert.match(kinds, /"wetland"/);
+});
+
+test('rotulosMapa: arroyos y topónimos menores solo de cerca', () => {
+  assert.ok(rotulo('rotulo-rio').minzoom <= 10);
+  assert.ok(rotulo('rotulo-arroyo').minzoom >= 13);
+  assert.ok(rotulo('rotulo-toponimo').minzoom >= 14);
+});
+
+test('rotulosMapa: los pueblos van los últimos, que es quien gana si no caben', () => {
+  assert.strictEqual(L.rotulosMapa(TINTAS).at(-1).id, 'rotulo-pueblo');
+});

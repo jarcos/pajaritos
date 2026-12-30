@@ -1163,12 +1163,10 @@ function estiloMapa() {
 
   return {
     version: 8,
-    // Sin `glyphs`. La clave no admite null --el estilo entero se rechaza con
-    // «glyphs: string expected, null found» y el mapa se queda en blanco-- y
-    // omitirla es lo correcto aquí: no hay capas de texto porque las etiquetas
-    // las ponen los marcadores HTML, con la tipografía de la app. El precio es
-    // que el basemap no rotula ríos ni parajes; si algún día hace falta,
-    // Protomaps publica un paquete de glifos que habría que autoalojar.
+    // Sin `glyphs`, y no es un olvido: si falta la clave, MapLibre dibuja las
+    // letras con la fuente del sistema (Logica.rotulosMapa). Ni admite null
+    // --el estilo entero se rechaza con «glyphs: string expected, null
+    // found»-- ni hace falta autoalojar un paquete de glifos.
     sources: { basemap: fuente },
     layers: [
       { id: 'fondo', type: 'background', paint: { 'background-color': papel } },
@@ -1214,6 +1212,8 @@ function estiloMapa() {
 
       capa('edificio', 'fill', 'buildings', null,
            { 'fill-color': linea2, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0, 16, 0.5] }),
+
+      ...Logica.rotulosMapa({ agua: azul, texto, paraje: texto, halo: papel }),
     ].filter(Boolean),
   };
 }

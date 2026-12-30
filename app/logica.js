@@ -2,7 +2,7 @@
 /* Aves del Odiel — lógica pura.
  *
  * Aquí solo entra código que se puede contestar con datos de entrada y nada
- * más: mareas, fenología y filtros. Ni un selector, ni una pintura, ni un
+ * más: mareas, fenología, filtros y qué nombres lleva el mapa. Ni un selector, ni una pintura, ni un
  * acceso al almacenamiento del navegador. Esa es toda la regla, y es
  * comprobable con un grep — lo hace el `check` de p1 en FEATURES.json.
  *
@@ -260,11 +260,49 @@ var Logica = (function () {
     };
   }
 
+  /* --- nombres del mapa (t57) --------------------------------------------- */
+
+  /** Capas de texto del basemap: ríos y caños, parajes y pueblos.
+   *
+   *  Van sin `glyphs` a propósito: MapLibre dibuja entonces cada letra con la
+   *  fuente del sistema, así que los nombres no pesan nada y salen sin red. El
+   *  primer nombre de la pila («Italic», «Semibold») no es una fuente: es como
+   *  MapLibre deduce el estilo, y el navegador se lo salta hasta `system-ui`.
+   *
+   *  Se rotula lo que orienta a quien mira aves. Los polígonos, campings y
+   *  comercios que también trae el fichero son ruido aquí. */
+  function rotulosMapa({ agua, texto, paraje, halo }) {
+    const es = (campo, ...valores) => ['in', ['get', campo], ['literal', valores]];
+    const capa = (id, capaFuente, minzoom, filter, color, tam, layout = {}) => ({
+      id, type: 'symbol', source: 'basemap', 'source-layer': capaFuente, minzoom, filter,
+      layout: { 'text-field': ['get', 'name'], 'text-font': ['system-ui'], 'text-size': tam,
+                'text-max-width': 8, 'text-padding': 4, ...layout },
+      paint: { 'text-color': color, 'text-halo-color': halo, 'text-halo-width': 1.4 },
+    });
+    const cursiva = { 'text-font': ['Italic', 'system-ui'] };
+    const linea = { ...cursiva, 'symbol-placement': 'line', 'symbol-spacing': 320, 'text-letter-spacing': 0.04 };
+
+    // MapLibre reparte el sitio empezando por la última capa: de menos a más
+    // importante.
+    return [
+      capa('rotulo-toponimo', 'places', 14, es('kind_detail', 'locality', 'farm', 'isolated_dwelling'), texto, 10),
+      capa('rotulo-arroyo', 'water', 13, es('kind', 'stream', 'canal'), agua, 10, linea),
+      capa('rotulo-rio', 'water', 10, ['==', ['get', 'kind'], 'river'], agua,
+           ['interpolate', ['linear'], ['zoom'], 10, 10, 14, 13], linea),
+      capa('rotulo-playa', 'pois', 12, es('kind', 'beach', 'wood'), paraje, 10.5, cursiva),
+      capa('rotulo-laguna', 'pois', 12, ['==', ['get', 'kind'], 'water'], agua, 11, cursiva),
+      capa('rotulo-paraje', 'pois', 9, es('kind', 'wetland', 'nature_reserve', 'national_park'), paraje, 11.5, cursiva),
+      capa('rotulo-aldea', 'places', 10, es('kind_detail', 'village', 'hamlet'), texto, 11),
+      capa('rotulo-pueblo', 'places', 6, es('kind_detail', 'city', 'town'), texto,
+           ['match', ['get', 'kind_detail'], 'city', 15, 12.5], { 'text-font': ['Semibold', 'system-ui'] }),
+    ];
+  }
+
   return {
     dosD, minutos, zonaId, estadoMes, calendario, sinFenologia, procedenciaIdent,
     fotoMostrable, creditoFoto,
     estacionDe, estacionDeclarada, diaMarea, diasRestantes, proximaMarea,
-    esperables, aplicaFiltros, hojaSalida, mareaHoja,
+    esperables, aplicaFiltros, hojaSalida, mareaHoja, rotulosMapa,
   };
 })();
 
