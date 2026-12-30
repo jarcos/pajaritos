@@ -1,0 +1,33 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Avisos de versiones nuevas, los lunes. Nada se fusiona solo.",
+  "extends": ["config:recommended", "docker:pinDigests", "helpers:pinGitHubActionDigests", ":semanticCommitsDisabled"],
+  "timezone": "Europe/Madrid",
+  "schedule": ["* 0-8 * * 1"],
+  "labels": ["actualizacion"],
+  "automerge": false,
+  "prConcurrentLimit": 5,
+  "minimumReleaseAge": "5 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "vulnerabilityAlerts": { "enabled": true, "labels": ["seguridad"] },
+  "packageRules": [
+    {
+      "description": "Cambios pequenos: una sola propuesta por semana",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pinDigest"],
+      "groupName": "actualizaciones menores"
+    },
+    {
+      "description": "Next.js va aparte: suele traer parches de seguridad",
+      "matchPackageNames": ["next"],
+      "groupName": "next",
+      "schedule": ["at any time"],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Postgres: los saltos grandes exigen migrar datos, solo a mano",
+      "matchPackageNames": ["postgres"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}
