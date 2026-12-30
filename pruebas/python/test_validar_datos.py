@@ -205,6 +205,39 @@ class ValidarDatos(unittest.TestCase):
         self.assertIn("p99", r.stderr)
 
 
+class ValidarProcedencia(unittest.TestCase):
+    """Un texto cotejado con una web dice con cuál, y el enlace es de esa web."""
+
+    def _correr(self, fuente, url):
+        def mutar(d):
+            e = d["especies.json"]["especies"][0]
+            e["identificacion"] = "Texto."
+            e["fuenteIdentificacion"] = fuente
+            if url is not None:
+                e["fuenteIdentificacionUrl"] = url
+        with escenario(mutar) as e:
+            return e.correr()
+
+    def test_fuentes_web_con_su_enlace_pasan(self):
+        for fuente, url in (
+                ("seo-web", "https://seo.org/ave/alca-comun/"),
+                ("eidos", "https://iepnb.gob.es/areas-tematicas/especies-silvestres/eidos/10896"),
+                ("mncn", "https://www.vertebradosibericos.org/aves/identificacion/milmigid.html")):
+            with self.subTest(fuente):
+                r = self._correr(fuente, url)
+                self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_fuente_web_sin_enlace(self):
+        r = self._correr("seo-web", None)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("fuenteIdentificacionUrl", r.stderr)
+
+    def test_fuente_web_con_enlace_de_otro_sitio(self):
+        r = self._correr("eidos", "https://seo.org/ave/garza-real/")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("fuenteIdentificacionUrl", r.stderr)
+
+
 class ValidarFotos(unittest.TestCase):
     """Criterio t39.1 (29-09-2026): CC0, dominio público, CC BY y CC BY-SA, con
     autor, licencia y enlace a la página del archivo en Commons.

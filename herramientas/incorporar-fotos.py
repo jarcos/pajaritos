@@ -19,7 +19,9 @@ Qué hace y qué NO hace, por orden de importancia:
    de git diga qué foto entró y no «cambió todo».
  · El nombre del fichero lleva la huella de su contenido (avoceta-1a2b3c4d.webp):
    nginx sirve /fotos/ como inmutable un año, así que otra foto tiene que ser otra URL.
- · Es idempotente: si el fichero ya está en app/fotos/, no lo vuelve a bajar.
+ · Es idempotente: si esa misma foto ya está declarada y su fichero existe, no
+   la vuelve a bajar. Si el manifiesto trae OTRA foto para la especie, baja la
+   nueva y borra el fichero de la vieja, que ya no enlaza nadie.
  · Escribe app/fotos/atribucion.csv, derivado de especies.json, como copia
    legible de quién es cada foto y con qué licencia.
 
@@ -38,7 +40,6 @@ import csv
 import hashlib
 import io
 import json
-import re
 import sys
 import time
 import urllib.error
@@ -88,6 +89,16 @@ def entrada_foto(item: dict, archivo_local: str, revisada: str) -> dict:
         "modificada": True,          # siempre se redimensiona
         "revisada": revisada,
     }
+
+
+def ya_incorporada(foto: dict | None, item: dict, ficheros: set) -> str | None:
+    """El fichero que ya sirve ESTA foto, o None si hay que bajarla. Se compara
+    el archivo de Commons y no el id de la especie: con el id, cambiar la foto
+    en el manifiesto no cambiaba nada."""
+    foto = foto or {}
+    if foto.get("archivoCommons") == item["archivo"] and foto.get("archivo") in ficheros:
+        return foto["archivo"]
+    return None
 
 
 def aplicar(datos: dict, manifiesto: dict, archivos: dict, revisada: str) -> dict:
@@ -171,14 +182,15 @@ def main() -> int:
     datos = json.loads(ruta_esp.read_text(encoding="utf-8"))
     carpeta = Path(a.fotos)
 
+    ficheros = {f.name for f in carpeta.iterdir()} if carpeta.is_dir() else set()
+    actuales = {e["id"]: e.get("foto") or {} for e in datos["especies"]}
+
     archivos: dict[str, str] = {}
     for eid, item in items.items():
-        ya = sorted(f.name for f in carpeta.glob(f"{eid}-*")
-                    if re.fullmatch(rf"{re.escape(eid)}-[0-9a-f]{{8}}\.(webp|jpg)", f.name)) \
-            if carpeta.is_dir() else []
+        ya = ya_incorporada(actuales.get(eid), item, ficheros)
         if ya:
-            print(f"= {eid}: ya está ({ya[-1]})")
-            archivos[eid] = ya[-1]
+            print(f"= {eid}: ya está ({ya})")
+            archivos[eid] = ya
             continue
         url = url_miniatura(item["archivo"], a.ancho)
         if a.simular:
@@ -201,6 +213,11 @@ def main() -> int:
     nuevo = aplicar(datos, items, archivos, revisada)
     ruta_esp.write_text(serializar(nuevo), encoding="utf-8")
     (carpeta / "atribucion.csv").write_text(atribucion_csv(nuevo), encoding="utf-8")
+    for eid, nombre in archivos.items():
+        vieja = actuales.get(eid, {}).get("archivo")
+        if vieja and vieja != nombre and vieja in ficheros:
+            (carpeta / vieja).unlink()
+            print(f"- {eid}: sustituida, se borra {vieja}")
     faltan = [e for e in items if e not in archivos]
     print(f"\n{len(archivos)} de {len(items)} fotos incorporadas"
           + (f"; sin bajar: {', '.join(faltan)} (vuelve a lanzarlo)" if faltan else ""))

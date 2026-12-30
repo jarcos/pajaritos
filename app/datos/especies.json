@@ -253,7 +253,7 @@
     "laguna",
     "estuario"
    ],
-   "identificacion": "Zampullín pequeño de frente abombada y pico fino ligeramente respingón. En invierno, negro y blanco sucio con el negro del píleo bajando por detrás del ojo; ojo rojo intenso.",
+   "identificacion": "Zampullín pequeño de frente abombada, pico fino ligeramente respingón y ojo rojo intenso. En invierno, negruzco, con la garganta y los lados de la nuca blancos y el negro del píleo bajando por detrás del ojo. En plumaje nupcial, negro con los flancos anaranjados y un abanico de plumas amarillas tras el ojo.",
    "conducta": "Abundante en las salinas del Odiel en invierno, a menudo en grupos dispersos que bucean sin descanso.",
    "confusiones": [],
    "marea": "indiferente",
@@ -270,8 +270,9 @@
     "modificada": true,
     "revisada": "2026-09-29"
    },
-   "fuenteIdentificacion": "propia",
-   "notaIdentificacion": "El PDF describe el plumaje nupcial (las plumas amarillas del ojo); esto describe el de invierno, que es como se ve aquí."
+   "fuenteIdentificacion": "seo-web",
+   "notaIdentificacion": "La frente abombada y el píleo que baja tras el ojo son añadidos propios.",
+   "fuenteIdentificacionUrl": "https://seo.org/ave/zampullin-cuellinegro/"
   },
   {
    "id": "puffinus-mauretanicus",
@@ -305,7 +306,7 @@
    "habitat": [
     "mar"
    ],
-   "identificacion": "Pardela parda por arriba y de partes inferiores color crema sucio, sin contraste limpio. Axilas y bajo el ala manchados de pardo. Vuelo de aleteos rápidos y planeos rasantes.",
+   "identificacion": "Pardela parda por arriba, con el vientre y el interior de las alas de color crema, sin contraste limpio. Garganta, axilas y borde del ala pardos. Vuelo rasante, con series largas de aleteos rápidos y planeos cortos.",
    "conducta": "Pasa frente a la costa en bandos bajos. Especie En Peligro Crítico: cualquier cita bien documentada tiene valor.",
    "confusiones": [
     {
@@ -322,8 +323,9 @@
     "licencia": null,
     "origen": null
    },
-   "fuenteIdentificacion": "propia",
-   "notaIdentificacion": "El PDF dice «partes inferiores de color crema»; aquí se describen además las axilas manchadas, que no vienen de ahí."
+   "fuenteIdentificacion": "seo-web",
+   "notaIdentificacion": "Que el contraste no sea limpio es añadido propio.",
+   "fuenteIdentificacionUrl": "https://seo.org/ave/pardela-balear/"
   },
   {
    "id": "oceanodroma-leucorhoa",
@@ -526,15 +528,21 @@
    "marea": "indiferente",
    "canto": null,
    "foto": {
-    "estado": "pendiente",
-    "archivo": null,
-    "autor": null,
-    "licencia": null,
-    "origen": null
+    "estado": "lista",
+    "archivo": "phalacrocorax-carbo-63a475b6.webp",
+    "autor": "Laitche",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Great_cormorant_at_Tenn%C5%8Dji_Park_in_Osaka,_June_2017_-_840.jpg",
+    "origen": "commons",
+    "archivoCommons": "Great cormorant at Tennōji Park in Osaka, June 2017 - 840.jpg",
+    "modificada": true,
+    "revisada": "2026-09-29"
    },
    "fuenteFenologia": "eBird, los hotspots del Odiel, 789 listas, contrastado el 21/08/2026. Mide detectabilidad, no abundancia: sigue siendo estimación.",
-   "fuenteIdentificacion": "propia",
-   "notaIdentificacion": "El PDF no da ningún carácter de plumaje: cuenta cómo pesca y cómo se seca las alas."
+   "fuenteIdentificacion": "seo-web",
+   "notaIdentificacion": "El pico ganchudo y la curva del cuello en vuelo son añadidos propios.",
+   "fuenteIdentificacionUrl": "https://seo.org/ave/cormoran-grande/"
   },
   {
    "id": "egretta-garzetta",
@@ -642,7 +650,7 @@
     "estero",
     "laguna"
    ],
-   "identificacion": "Garza grande y gris, con cuello blanquecino rayado de negro por delante y una ceja negra que acaba en un penacho. Pico fuerte y amarillento.",
+   "identificacion": "Garza grande y gris, con cuello blanquecino rayado de negro por delante y una lista negra en la cabeza que en época de cría acaba en un penacho. Pico fuerte y amarillento, rojizo durante la cría.",
    "conducta": "Caza inmóvil en el borde del agua durante largos minutos. Vuela con el cuello recogido en S y aleteo lento.",
    "confusiones": [
     {
@@ -664,8 +672,8 @@
     "modificada": true,
     "revisada": "2026-09-29"
    },
-   "fuenteIdentificacion": "propia",
-   "notaIdentificacion": "Del PDF sólo coincide «tonos grises»; el dibujo de la cabeza y el pico no salen ahí."
+   "fuenteIdentificacion": "eidos",
+   "fuenteIdentificacionUrl": "https://iepnb.gob.es/areas-tematicas/especies-silvestres/eidos/10896"
   },
   {
    "id": "ciconia-ciconia",
@@ -723,8 +731,8 @@
     "modificada": true,
     "revisada": "2026-09-29"
    },
-   "fuenteIdentificacion": "propia",
-   "notaIdentificacion": "El PDF no describe el ave: habla de sus nidos y de su migración."
+   "fuenteIdentificacion": "eidos",
+   "fuenteIdentificacionUrl": "https://iepnb.gob.es/areas-tematicas/especies-silvestres/eidos/10891"
   },
   {
    "id": "platalea-leucorodia",
@@ -828,7 +836,7 @@
     "salina",
     "marisma"
    ],
-   "identificacion": "Inconfundible por el cuello y las patas desmesurados. De cerca, blanco rosado con las coberteras rojas y las remeras negras, evidentes solo en vuelo. Pico rosa con la punta negra, doblado hacia abajo.",
+   "identificacion": "Inconfundible por el cuello y las patas desmesurados. De cerca, blanco rosado con las coberteras rojas y las remeras negras, evidentes solo en vuelo. Pico rosa con la punta negra, doblado hacia abajo. Los jóvenes son pardo grisáceos, sin nada de rosa.",
    "conducta": "Filtra el fango con la cabeza invertida, «taconeando» con las patas para removerlo. Se desplaza en bandos que vuelan en línea.",
    "confusiones": [],
    "marea": "indiferente",
@@ -845,8 +853,8 @@
     "modificada": true,
     "revisada": "2026-09-29"
    },
-   "fuenteIdentificacion": "propia",
-   "notaIdentificacion": "Del PDF sólo se sostienen el gran tamaño y el rosa; las coberteras, las remeras y el pico no vienen de ahí."
+   "fuenteIdentificacion": "seo-web",
+   "fuenteIdentificacionUrl": "https://seo.org/ave/flamenco-comun/"
   },
   {
    "id": "milvus-migrans",
@@ -887,7 +895,7 @@
     "dehesa",
     "cultivo"
    ],
-   "identificacion": "Rapaz parda oscura de aspecto uniforme, con la cola solo ligeramente escotada, que parece recta cuando la abre. Alas algo arqueadas en vuelo.",
+   "identificacion": "Rapaz parda oscura de aspecto uniforme, con la cabeza algo más clara y grisácea y la cola solo ligeramente escotada, que parece recta cuando la abre. Alas algo arqueadas en vuelo.",
    "conducta": "Planea bajo sobre vertederos, cultivos y marismas, girando la cola como un timón.",
    "confusiones": [
     {
@@ -899,18 +907,19 @@
    "canto": null,
    "foto": {
     "estado": "lista",
-    "archivo": "milvus-migrans-daaa0d8a.webp",
+    "archivo": "milvus-migrans-50f19a6d.webp",
     "autor": "Charles J. Sharp",
     "licencia": "CC BY-SA 4.0",
     "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Black_kite_(Milvus_migrans_parasitus)_in_flight.jpg",
+    "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Black_kite_(Milvus_migrans_migrans)_in_flight_Huelva.jpg",
     "origen": "commons",
-    "archivoCommons": "Black kite (Milvus migrans parasitus) in flight.jpg",
+    "archivoCommons": "Black kite (Milvus migrans migrans) in flight Huelva.jpg",
     "modificada": true,
     "revisada": "2026-09-29"
    },
-   "fuenteIdentificacion": "propia",
-   "notaIdentificacion": "El PDF no lo describe; la comparación con el milano real está en la ficha del real, no en la suya."
+   "fuenteIdentificacion": "mncn",
+   "notaIdentificacion": "Que la cola parezca recta al abrirla y las alas arqueadas son añadidos propios.",
+   "fuenteIdentificacionUrl": "https://www.vertebradosibericos.org/aves/identificacion/milmigid.html"
   },
   {
    "id": "milvus-milvus",
@@ -1134,11 +1143,16 @@
    "marea": "indiferente",
    "canto": null,
    "foto": {
-    "estado": "pendiente",
-    "archivo": null,
-    "autor": null,
-    "licencia": null,
-    "origen": null
+    "estado": "lista",
+    "archivo": "falco-tinnunculus-dde56464.webp",
+    "autor": "Alexey V. Kurochkin",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Common_kestrel_(Falco_tinnunculus)_female_(IMGP1648r2-DNA).jpg",
+    "origen": "commons",
+    "archivoCommons": "Common kestrel (Falco tinnunculus) female (IMGP1648r2-DNA).jpg",
+    "modificada": true,
+    "revisada": "2026-09-29"
    },
    "fuenteFenologia": "eBird, los hotspots del Odiel, 789 listas, contrastado el 21/08/2026. Mide detectabilidad, no abundancia: sigue siendo estimación.",
    "fuenteIdentificacion": "guia-seo"
@@ -1188,11 +1202,16 @@
    "marea": "indiferente",
    "canto": null,
    "foto": {
-    "estado": "pendiente",
-    "archivo": null,
-    "autor": null,
-    "licencia": null,
-    "origen": null
+    "estado": "lista",
+    "archivo": "gallinula-chloropus-621479e5.webp",
+    "autor": "Alexis Lours",
+    "licencia": "CC BY 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Common_moorhen_(Gallinula_chloropus)_France.jpg",
+    "origen": "commons",
+    "archivoCommons": "Common moorhen (Gallinula chloropus) France.jpg",
+    "modificada": true,
+    "revisada": "2026-09-29"
    },
    "fuenteFenologia": "eBird, los hotspots del Odiel, 789 listas, contrastado el 21/08/2026. Mide detectabilidad, no abundancia: sigue siendo estimación.",
    "fuenteIdentificacion": "guia-seo"
@@ -1236,7 +1255,7 @@
     "marisma",
     "laguna"
    ],
-   "identificacion": "Blanco y negro puro, con unas patas rosas desproporcionadamente largas que sobresalen mucho por detrás de la cola en vuelo. Pico recto, fino y negro.",
+   "identificacion": "Blanco y negro, con unas patas rojizas desproporcionadamente largas que sobresalen mucho por detrás de la cola en vuelo. Pico recto, fino y negro. El dorso es negro en el macho y pardusco en la hembra.",
    "conducta": "Camina por aguas más profundas que ningún otro limícola. Muy ruidosa y agresiva cerca del nido.",
    "confusiones": [
     {
@@ -1258,8 +1277,8 @@
     "modificada": true,
     "revisada": "2026-09-29"
    },
-   "fuenteIdentificacion": "propia",
-   "notaIdentificacion": "El PDF no da ningún color: sólo el tamaño, las patas larguísimas y el pico fino."
+   "fuenteIdentificacion": "seo-web",
+   "fuenteIdentificacionUrl": "https://seo.org/ave/ciguenuela-comun/"
   },
   {
    "id": "recurvirostra-avosetta",
@@ -1305,7 +1324,7 @@
    "confusiones": [
     {
      "especie": "himantopus-himantopus",
-     "clave": "La cigüeñuela tiene el pico recto y las patas rosas"
+     "clave": "La cigüeñuela tiene el pico recto y las patas rojizas"
     }
    ],
    "marea": "bajamar",
@@ -1372,11 +1391,16 @@
    "marea": "bajamar",
    "canto": null,
    "foto": {
-    "estado": "pendiente",
-    "archivo": null,
-    "autor": null,
-    "licencia": null,
-    "origen": null
+    "estado": "lista",
+    "archivo": "charadrius-hiaticula-8e79afa4.webp",
+    "autor": "Zeynel Cebeci",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Charadrius_hiaticula_-_Common_Ringed_Plover,_Adana_2016-11-05_05-2.jpg",
+    "origen": "commons",
+    "archivoCommons": "Charadrius hiaticula - Common Ringed Plover, Adana 2016-11-05 05-2.jpg",
+    "modificada": true,
+    "revisada": "2026-09-29"
    },
    "fuenteFenologia": "eBird, los hotspots del Odiel, 789 listas, contrastado el 21/08/2026. Mide detectabilidad, no abundancia: sigue siendo estimación.",
    "fuenteIdentificacion": "guia-seo"
@@ -1483,11 +1507,16 @@
    "marea": "bajamar",
    "canto": null,
    "foto": {
-    "estado": "pendiente",
-    "archivo": null,
-    "autor": null,
-    "licencia": null,
-    "origen": null
+    "estado": "lista",
+    "archivo": "pluvialis-squatarola-99baab12.webp",
+    "autor": "Frank Schulenburg",
+    "licencia": "CC BY-SA 3.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Pluvialis_squatarola,_Richardson_Bay.jpg",
+    "origen": "commons",
+    "archivoCommons": "Pluvialis squatarola, Richardson Bay.jpg",
+    "modificada": true,
+    "revisada": "2026-09-29"
    },
    "fuenteFenologia": "eBird, los hotspots del Odiel, 789 listas, contrastado el 21/08/2026. Mide detectabilidad, no abundancia: sigue siendo estimación.",
    "fuenteIdentificacion": "guia-seo"
@@ -1538,15 +1567,21 @@
    "marea": "bajamar",
    "canto": null,
    "foto": {
-    "estado": "pendiente",
-    "archivo": null,
-    "autor": null,
-    "licencia": null,
-    "origen": null
+    "estado": "lista",
+    "archivo": "calidris-alba-8cc42e8e.webp",
+    "autor": "Ianaré Sévi",
+    "licencia": "CC BY-SA 3.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Calidris_alba_running_6.jpg",
+    "origen": "commons",
+    "archivoCommons": "Calidris alba running 6.jpg",
+    "modificada": true,
+    "revisada": "2026-09-29"
    },
    "fuenteFenologia": "eBird, los hotspots del Odiel, 789 listas, contrastado el 21/08/2026. Mide detectabilidad, no abundancia: sigue siendo estimación.",
-   "fuenteIdentificacion": "propia",
-   "notaIdentificacion": "El PDF sólo da «pequeña y regordeta» y su carrera con las olas; las marcas de plumaje no salen ahí."
+   "fuenteIdentificacion": "seo-web",
+   "notaIdentificacion": "La falta de dedo posterior es añadido propio.",
+   "fuenteIdentificacionUrl": "https://seo.org/ave/correlimos-tridactilo/"
   },
   {
    "id": "calidris-ferruginea",
@@ -1588,7 +1623,7 @@
    "confusiones": [
     {
      "especie": "calidris-alpina",
-     "clave": "El común tiene obispillo oscuro y patas más cortas"
+     "clave": "El común tiene el obispillo partido por una línea oscura y las patas más cortas"
     }
    ],
    "marea": "bajamar",
@@ -2020,17 +2055,22 @@
    "confusiones": [
     {
      "especie": "tringa-totanus",
-     "clave": "El archibebe común tiene las patas rojas y una banda alar blanca muy visible"
+     "clave": "El archibebe común tiene las patas rojas y el borde trasero del ala blanco, muy visible"
     }
    ],
    "marea": "bajamar",
    "canto": null,
    "foto": {
-    "estado": "pendiente",
-    "archivo": null,
-    "autor": null,
-    "licencia": null,
-    "origen": null
+    "estado": "lista",
+    "archivo": "tringa-nebularia-e5de6419.webp",
+    "autor": "Charles J. Sharp",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Common_greenshank_(Tringa_nebularia)_Bahrain.jpg",
+    "origen": "commons",
+    "archivoCommons": "Common greenshank (Tringa nebularia) Bahrain.jpg",
+    "modificada": true,
+    "revisada": "2026-09-29"
    },
    "fuenteFenologia": "eBird, los hotspots del Odiel, 789 listas, contrastado el 21/08/2026. Mide detectabilidad, no abundancia: sigue siendo estimación.",
    "fuenteIdentificacion": "guia-seo"
@@ -2086,11 +2126,16 @@
    "marea": "bajamar",
    "canto": null,
    "foto": {
-    "estado": "pendiente",
-    "archivo": null,
-    "autor": null,
-    "licencia": null,
-    "origen": null
+    "estado": "lista",
+    "archivo": "tringa-totanus-b5d3595e.webp",
+    "autor": "Charles J. Sharp",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Common_redshank_(Tringa_totanus)_Oppdal.jpg",
+    "origen": "commons",
+    "archivoCommons": "Common redshank (Tringa totanus) Oppdal.jpg",
+    "modificada": true,
+    "revisada": "2026-09-29"
    },
    "fuenteFenologia": "eBird, los hotspots del Odiel, 789 listas, contrastado el 21/08/2026. Mide detectabilidad, no abundancia: sigue siendo estimación.",
    "fuenteIdentificacion": "guia-seo",
@@ -2203,11 +2248,16 @@
    "marea": "indiferente",
    "canto": null,
    "foto": {
-    "estado": "pendiente",
-    "archivo": null,
-    "autor": null,
-    "licencia": null,
-    "origen": null
+    "estado": "lista",
+    "archivo": "chroicocephalus-ridibundus-3425e3f4.webp",
+    "autor": "ArildV",
+    "licencia": "CC BY-SA 3.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Chroicocephalus_ridibundus_2012a.jpg",
+    "origen": "commons",
+    "archivoCommons": "Chroicocephalus ridibundus 2012a.jpg",
+    "modificada": true,
+    "revisada": "2026-09-29"
    },
    "fuenteFenologia": "eBird, los hotspots del Odiel, 789 listas, contrastado el 21/08/2026. Mide detectabilidad, no abundancia: sigue siendo estimación.",
    "fuenteIdentificacion": "guia-seo",
@@ -2454,11 +2504,16 @@
    "marea": "indiferente",
    "canto": null,
    "foto": {
-    "estado": "pendiente",
-    "archivo": null,
-    "autor": null,
-    "licencia": null,
-    "origen": null
+    "estado": "lista",
+    "archivo": "larus-michahellis-e804edef.webp",
+    "autor": "Jörg Hempel",
+    "licencia": "CC BY-SA 2.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/",
+    "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Larus_michahellis_LC0046.jpg",
+    "origen": "commons",
+    "archivoCommons": "Larus michahellis LC0046.jpg",
+    "modificada": true,
+    "revisada": "2026-09-29"
    },
    "fuenteFenologia": "eBird, los hotspots del Odiel, 789 listas, contrastado el 21/08/2026. Mide detectabilidad, no abundancia: sigue siendo estimación.",
    "fuenteIdentificacion": "guia-seo"
@@ -2615,7 +2670,7 @@
     "estuario",
     "salina"
    ],
-   "identificacion": "Pico rojo anaranjado con la punta negra, patas rojas cortas y cola muy ahorquillada que sobresale de las alas en reposo. Primarias externas con una cuña oscura difusa.",
+   "identificacion": "Pico rojo anaranjado con la punta negra, patas rojas cortas y cola ahorquillada que, con el ave posada, no sobrepasa la punta de las alas. Primarias externas con una cuña oscura difusa.",
    "conducta": "Cría en las salinas del Odiel desde 2020. En época de cría no acercarse a los diques ocupados.",
    "confusiones": [
     {
@@ -2637,7 +2692,8 @@
     "modificada": true,
     "revisada": "2026-09-29"
    },
-   "fuenteIdentificacion": "guia-seo"
+   "fuenteIdentificacion": "guia-seo",
+   "notaIdentificacion": "Que la cola no sobrepase las alas viene de la guía de aves de SEO/BirdLife, no de esta."
   },
   {
    "id": "sternula-albifrons",
@@ -2726,7 +2782,7 @@
    "habitat": [
     "mar"
    ],
-   "identificacion": "Cuerpo compacto blanco y negro, con el pico alto, comprimido lateralmente y cruzado por una línea blanca vertical. Cola puntiaguda, apreciable en el agua.",
+   "identificacion": "Negra por arriba y blanca por debajo, de cuerpo alargado, con el pico alto, comprimido lateralmente y cruzado por una línea blanca vertical. Cola relativamente larga y puntiaguda, apreciable en el agua.",
    "conducta": "Bucea desde la superficie. En invierno se ve en el mar, a veces desde la costa en días de temporal.",
    "confusiones": [],
    "marea": "indiferente",
@@ -2744,8 +2800,9 @@
     "revisada": "2026-09-29"
    },
    "notaFenologia": "Sin fenología: los hotspots del Odiel son marisma y laguna, y no sale en ninguno. El barchart de la provincia confirma que está en Huelva, pero su denominador incluye listas de interior y no sirve para fechar. Necesita un punto de seawatch.",
-   "fuenteIdentificacion": "propia",
-   "notaIdentificacion": "El PDF no describe pico ni dibujo, y lo llama «de cuerpo alargado» donde esto dice «compacto»."
+   "fuenteIdentificacion": "seo-web",
+   "notaIdentificacion": "El pico comprimido y la cola puntiaguda son añadidos propios.",
+   "fuenteIdentificacionUrl": "https://seo.org/ave/alca-comun/"
   },
   {
    "id": "tyto-alba",
@@ -2867,8 +2924,8 @@
     "revisada": "2026-09-29"
    },
    "fuenteFenologia": "eBird, los hotspots del Odiel, 789 listas, contrastado el 21/08/2026. Mide detectabilidad, no abundancia: sigue siendo estimación.",
-   "fuenteIdentificacion": "propia",
-   "notaIdentificacion": "Del PDF sólo salen la silueta y que pasa la vida en el aire; el color del plumaje no viene de ahí."
+   "fuenteIdentificacion": "seo-web",
+   "fuenteIdentificacionUrl": "https://seo.org/ave/vencejo-comun/"
   },
   {
    "id": "hirundo-rustica",

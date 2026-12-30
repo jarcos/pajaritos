@@ -147,22 +147,30 @@ var Logica = (function () {
 
   /* Procedencia del texto de identificación de una ficha.
 
-     Los 60 textos se redactaron aquí y sólo 49 tienen detrás los caracteres
-     que da la guía publicada. Sin esta línea, los otros 11 se leen igual de
-     firmes que los cotejados, que es el mismo fallo que ya tuvo la fenología
-     antes de estrenar su propia línea de procedencia.
+     Los 60 textos se redactaron aquí. 49 se cotejaron con la guía de la ría
+     (18-09-2026) y los otros 11, que esa guía no describe, con otra fuente
+     publicada (t35, 30-12-2026). La línea dice cuál en cada caso: atribuirlos
+     todos a la misma guía sería inventarse un respaldo.
 
      El caso por defecto calla en vez de afirmar: una ficha sin procedencia
      declarada NUNCA sale como cotejada. El validador lo impide en los datos,
      pero el fallo seguro también tiene que estar aquí. */
   var FUENTE_LARGA = 'Cotejada con la guía de la ría de Huelva '
                    + '(Autoridad Portuaria · SEO/BirdLife).';
+  var OTRAS_FUENTES = {
+    'seo-web': 'la guía de aves de SEO/BirdLife',
+    'eidos': 'la ficha de EIDOS (MITECO)',
+    'mncn': 'la Enciclopedia de los Vertebrados Españoles (MNCN-CSIC)'
+  };
   function procedenciaIdent(esp) {
     var nota = (esp && esp.notaIdentificacion) || '';
     if (esp && esp.fuenteIdentificacion === 'guia-seo') {
       // Con matiz se recorta la coletilla de la fuente: la línea ya es densa
       // y se lee con el sol de cara.
       return nota ? 'Cotejada con la guía de la ría de Huelva. ' + nota : FUENTE_LARGA;
+    }
+    if (esp && Object.prototype.hasOwnProperty.call(OTRAS_FUENTES, esp.fuenteIdentificacion)) {
+      return ('Cotejada con ' + OTRAS_FUENTES[esp.fuenteIdentificacion] + '. ' + nota).trim();
     }
     return ('Redacción propia, sin cotejar. ' + nota).trim();
   }

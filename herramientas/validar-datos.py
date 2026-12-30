@@ -133,7 +133,12 @@ def main() -> int:
                       f"`vigente` de sinonimos.json ({len(viejos)}): " + " · ".join(viejos))
 
     # 6 · procedencia del texto de identificación
-    FUENTES = {"guia-seo", "propia"}
+    # Las de WEB se cotejan contra una página concreta, y sin su enlace nadie
+    # puede repetir el cotejo.
+    WEB = {"seo-web": "https://seo.org/ave/",
+           "eidos": "https://iepnb.gob.es/",
+           "mncn": "https://www.vertebradosibericos.org/"}
+    FUENTES = {"guia-seo", "propia"} | set(WEB)
     malas = [f"{rotulo(e)}: {e.get('fuenteIdentificacion') or 'sin declarar'}"
              for e in especies["especies"]
              if e.get("identificacion") and e.get("fuenteIdentificacion") not in FUENTES]
@@ -141,6 +146,14 @@ def main() -> int:
         fallos.append(f"especies sin procedencia válida del texto de identificación "
                       f"({len(malas)}, se aceptan {sorted(FUENTES)}): " + " · ".join(malas[:5])
                       + (" …" if len(malas) > 5 else ""))
+    sin_enlace = [f"{rotulo(e)}: «{e.get('fuenteIdentificacionUrl') or ''}»"
+                  for e in especies["especies"]
+                  if e.get("fuenteIdentificacion") in WEB
+                  and not (e.get("fuenteIdentificacionUrl") or "").startswith(
+                      WEB[e["fuenteIdentificacion"]])]
+    if sin_enlace:
+        fallos.append("texto cotejado con una web cuyo fuenteIdentificacionUrl falta o es "
+                      "de otro sitio: " + " · ".join(sin_enlace))
     mudas = [rotulo(e) for e in especies["especies"]
              if e.get("fuenteIdentificacion") == "propia" and not e.get("notaIdentificacion")]
     if mudas:

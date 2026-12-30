@@ -131,6 +131,32 @@ class Aplicar(unittest.TestCase):
         self.assertIn("1 con foto", r.stdout)
 
 
+class YaIncorporada(unittest.TestCase):
+    """Cambiar la foto de una especie en el manifiesto tiene que cambiarla en
+    la app. Hasta el 30-12-2026 bastaba con que hubiera CUALQUIER foto de la
+    especie en app/fotos/ para saltarse la nueva, y encima se declaraba la
+    vieja con el autor de la nueva."""
+
+    FOTO = {"estado": "lista", "archivo": "milvus-1a2b3c4d.webp",
+            "archivoCommons": "Vieja.jpg"}
+
+    def test_la_misma_foto_no_se_vuelve_a_bajar(self):
+        self.assertEqual(
+            F.ya_incorporada(self.FOTO, {"archivo": "Vieja.jpg"}, {"milvus-1a2b3c4d.webp"}),
+            "milvus-1a2b3c4d.webp")
+
+    def test_otra_foto_de_la_misma_especie_si_se_baja(self):
+        self.assertIsNone(
+            F.ya_incorporada(self.FOTO, {"archivo": "Nueva.jpg"}, {"milvus-1a2b3c4d.webp"}))
+
+    def test_declarada_pero_sin_fichero_se_vuelve_a_bajar(self):
+        self.assertIsNone(F.ya_incorporada(self.FOTO, {"archivo": "Vieja.jpg"}, set()))
+
+    def test_especie_pendiente(self):
+        for foto in (None, {}, {"estado": "pendiente"}):
+            self.assertIsNone(F.ya_incorporada(foto, {"archivo": "Nueva.jpg"}, set()))
+
+
 class Serializar(unittest.TestCase):
 
     def test_reproduce_byte_a_byte_el_especies_json_real(self):

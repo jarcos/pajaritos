@@ -6,17 +6,18 @@
  "revisada": "2026-09-29",
  "fotos": {
   "milvus-migrans": {
-   "archivo": "Black kite (Milvus migrans parasitus) in flight.jpg",
+   "archivo": "Black kite (Milvus migrans migrans) in flight Huelva.jpg",
    "autor": "Charles J. Sharp",
    "licencia": "CC BY-SA 4.0",
    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Black_kite_(Milvus_migrans_parasitus)_in_flight.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/0/09/Black_kite_%28Milvus_migrans_parasitus%29_in_flight.jpg",
-   "ancho": 3942,
-   "alto": 2629,
-   "fechaToma": "2018-11-28",
-   "lugar": "Toliara, Madagascar",
-   "valoracion": "Quality image"
+   "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Black_kite_(Milvus_migrans_migrans)_in_flight_Huelva.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Black_kite_%28Milvus_migrans_migrans%29_in_flight_Huelva.jpg",
+   "ancho": 3420,
+   "alto": 3420,
+   "fechaToma": "2022-04-09",
+   "lugar": "Huelva, España",
+   "valoracion": "Sin valoración",
+   "nota": "Sustituye el 30-12-2026 a una foto de Madagascar de la subespecie parasitus (milano de pico amarillo), que BirdLife trata como otra especie."
   },
   "milvus-milvus": {
    "archivo": "Rotmilan (Milvus milvus) im Flug-20250628-RM-155041.jpg",

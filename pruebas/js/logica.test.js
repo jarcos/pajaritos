@@ -239,6 +239,23 @@ test('una ficha cotejada con matiz antepone la fuente y añade el matiz', () => 
   assert.doesNotMatch(l, /Autoridad Portuaria/);
 });
 
+test('una ficha cotejada con otra fuente nombra ESA fuente y no la guía de la ría', () => {
+  // t35 (30-12-2026): la guía de la ría no describe el plumaje de 11 especies.
+  // Decir que se cotejaron con ella sería falso; decir «sin cotejar», también.
+  const casos = { 'seo-web': /guía de aves de SEO\/BirdLife/, 'eidos': /EIDOS/, 'mncn': /MNCN/ };
+  for (const [fuente, nombre] of Object.entries(casos)) {
+    const l = L.procedenciaIdent({ fuenteIdentificacion: fuente, notaIdentificacion: 'Un matiz.' });
+    assert.match(l, /^Cotejada con /);
+    assert.match(l, nombre);
+    assert.match(l, /Un matiz\.$/);
+    assert.doesNotMatch(l, /ría de Huelva|sin cotejar/);
+  }
+});
+
+test('una fuente con nombre de propiedad heredada no cuela como cotejada', () => {
+  assert.match(L.procedenciaIdent({ fuenteIdentificacion: 'constructor' }), /sin cotejar/);
+});
+
 test('una ficha propia NO dice que esté cotejada', () => {
   const l = L.procedenciaIdent({ fuenteIdentificacion: 'propia',
                                  notaIdentificacion: 'El PDF no describe el ave.' });

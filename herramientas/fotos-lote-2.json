@@ -1,0 +1,139 @@
+{
+ "_leeme": [
+  "Manifiesto del lote 2 de t39.3. Lo lee herramientas/incorporar-fotos.py --manifiesto herramientas/fotos-lote-2.json.",
+  "Criterio de licencia y atribucion: t39.1. Elegidas mirando cada foto. La de gaviota patiamarilla es CC BY-SA 2.0 DE (Jörg Hempel); se anota como CC BY-SA 2.0 con la URL de la version alemana."
+ ],
+ "revisada": "2026-09-29",
+ "fotos": {
+  "phalacrocorax-carbo": {
+   "archivo": "Great cormorant at Tennōji Park in Osaka, June 2017 - 840.jpg",
+   "autor": "Laitche",
+   "licencia": "CC BY-SA 4.0",
+   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Great_cormorant_at_Tenn%C5%8Dji_Park_in_Osaka,_June_2017_-_840.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/6/68/Great_cormorant_at_Tenn%C5%8Dji_Park_in_Osaka%2C_June_2017_-_840.jpg",
+   "ancho": 4567,
+   "alto": 3256,
+   "fechaToma": "2017-06-03",
+   "lugar": "Tennōji, Osaka, Japón",
+   "valoracion": "Quality image"
+  },
+  "falco-tinnunculus": {
+   "archivo": "Common kestrel (Falco tinnunculus) female (IMGP1648r2-DNA).jpg",
+   "autor": "Alexey V. Kurochkin",
+   "licencia": "CC BY-SA 4.0",
+   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Common_kestrel_(Falco_tinnunculus)_female_(IMGP1648r2-DNA).jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Common_kestrel_%28Falco_tinnunculus%29_female_%28IMGP1648r2-DNA%29.jpg",
+   "ancho": 2859,
+   "alto": 2551,
+   "fechaToma": "2022-07-16",
+   "lugar": "Yakhroma, Moscú, Rusia",
+   "valoracion": "Quality image"
+  },
+  "gallinula-chloropus": {
+   "archivo": "Common moorhen (Gallinula chloropus) France.jpg",
+   "autor": "Alexis Lours",
+   "licencia": "CC BY 4.0",
+   "licenciaUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Common_moorhen_(Gallinula_chloropus)_France.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Common_moorhen_%28Gallinula_chloropus%29_France.jpg",
+   "ancho": 5182,
+   "alto": 3648,
+   "fechaToma": "2021-12",
+   "lugar": "Gennevilliers, Francia",
+   "valoracion": "Quality image"
+  },
+  "charadrius-hiaticula": {
+   "archivo": "Charadrius hiaticula - Common Ringed Plover, Adana 2016-11-05 05-2.jpg",
+   "autor": "Zeynel Cebeci",
+   "licencia": "CC BY-SA 4.0",
+   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Charadrius_hiaticula_-_Common_Ringed_Plover,_Adana_2016-11-05_05-2.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Charadrius_hiaticula_-_Common_Ringed_Plover%2C_Adana_2016-11-05_05-2.jpg",
+   "ancho": 2250,
+   "alto": 1450,
+   "fechaToma": "2016-11-05",
+   "lugar": "Karataş, Adana, Turquía",
+   "valoracion": "Quality image"
+  },
+  "pluvialis-squatarola": {
+   "archivo": "Pluvialis squatarola, Richardson Bay.jpg",
+   "autor": "Frank Schulenburg",
+   "licencia": "CC BY-SA 3.0",
+   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Pluvialis_squatarola,_Richardson_Bay.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/0/06/Pluvialis_squatarola%2C_Richardson_Bay.jpg",
+   "ancho": 2617,
+   "alto": 1588,
+   "fechaToma": "2013-09-27",
+   "lugar": "Richardson Bay, California, EE. UU.",
+   "valoracion": "Quality image"
+  },
+  "calidris-alba": {
+   "archivo": "Calidris alba running 6.jpg",
+   "autor": "Ianaré Sévi",
+   "licencia": "CC BY-SA 3.0",
+   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Calidris_alba_running_6.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/5/59/Calidris_alba_running_6.jpg",
+   "ancho": 2613,
+   "alto": 1819,
+   "fechaToma": "",
+   "lugar": "Florida, EE. UU.",
+   "valoracion": "Quality image"
+  },
+  "tringa-totanus": {
+   "archivo": "Common redshank (Tringa totanus) Oppdal.jpg",
+   "autor": "Charles J. Sharp",
+   "licencia": "CC BY-SA 4.0",
+   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Common_redshank_(Tringa_totanus)_Oppdal.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Common_redshank_%28Tringa_totanus%29_Oppdal.jpg",
+   "ancho": 3296,
+   "alto": 2198,
+   "fechaToma": "2023-06-23",
+   "lugar": "Oppdal, Noruega",
+   "valoracion": "Quality image"
+  },
+  "tringa-nebularia": {
+   "archivo": "Common greenshank (Tringa nebularia) Bahrain.jpg",
+   "autor": "Charles J. Sharp",
+   "licencia": "CC BY-SA 4.0",
+   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Common_greenshank_(Tringa_nebularia)_Bahrain.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Common_greenshank_%28Tringa_nebularia%29_Bahrain.jpg",
+   "ancho": 3111,
+   "alto": 2074,
+   "fechaToma": "2022-02-18",
+   "lugar": "Muharraq, Baréin",
+   "valoracion": "Quality image"
+  },
+  "chroicocephalus-ridibundus": {
+   "archivo": "Chroicocephalus ridibundus 2012a.jpg",
+   "autor": "ArildV",
+   "licencia": "CC BY-SA 3.0",
+   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Chroicocephalus_ridibundus_2012a.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Chroicocephalus_ridibundus_2012a.jpg",
+   "ancho": 3374,
+   "alto": 2235,
+   "fechaToma": "2012-05-31",
+   "lugar": "Estocolmo, Suecia",
+   "valoracion": "Quality image"
+  },
+  "larus-michahellis": {
+   "archivo": "Larus michahellis LC0046.jpg",
+   "autor": "Jörg Hempel",
+   "licencia": "CC BY-SA 2.0",
+   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/",
+   "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Larus_michahellis_LC0046.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Larus_michahellis_LC0046.jpg",
+   "ancho": 2225,
+   "alto": 1685,
+   "fechaToma": "2007-06-07",
+   "lugar": "Thasos, Grecia",
+   "valoracion": "Quality image"
+  }
+ }
+}
