@@ -318,11 +318,16 @@
    "marea": "indiferente",
    "canto": null,
    "foto": {
-    "estado": "pendiente",
-    "archivo": null,
-    "autor": null,
-    "licencia": null,
-    "origen": null
+    "estado": "lista",
+    "archivo": "puffinus-mauretanicus-82f74421.webp",
+    "autor": "Julien Renoult",
+    "licencia": "CC BY 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Puffinus_mauretanicus_-_Julien_Renoult_-_167470324.jpeg",
+    "origen": "commons",
+    "archivoCommons": "Puffinus mauretanicus - Julien Renoult - 167470324.jpeg",
+    "modificada": true,
+    "revisada": "2026-12-30"
    },
    "fuenteIdentificacion": "seo-web",
    "notaIdentificacion": "Que el contraste no sea limpio es añadido propio.",
@@ -366,11 +371,16 @@
    "marea": "indiferente",
    "canto": null,
    "foto": {
-    "estado": "pendiente",
-    "archivo": null,
-    "autor": null,
-    "licencia": null,
-    "origen": null
+    "estado": "lista",
+    "archivo": "oceanodroma-leucorhoa-5b821a19.webp",
+    "autor": "Alexis Lours",
+    "licencia": "CC BY 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Leach%27s_Storm-petrel_Saint-Jean-de-Monts_02.jpg",
+    "origen": "commons",
+    "archivoCommons": "Leach's Storm-petrel Saint-Jean-de-Monts 02.jpg",
+    "modificada": true,
+    "revisada": "2026-12-30"
    },
    "notaFenologia": "Sin fenología: los hotspots del Odiel son marisma y laguna, y no sale en ninguno. El barchart de la provincia confirma que está en Huelva, pero su denominador incluye listas de interior y no sirve para fechar. Necesita un punto de seawatch.",
    "fuenteIdentificacion": "guia-seo"

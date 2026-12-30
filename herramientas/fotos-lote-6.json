@@ -1,0 +1,35 @@
+{
+ "_leeme": [
+  "Manifiesto de t39.4, las dos que faltaban. Lo lee herramientas/incorporar-fotos.py --manifiesto herramientas/fotos-lote-6.json.",
+  "Criterio de licencia y atribucion: t39.1. Elegidas mirando cada foto; las dos son posteriores a la busqueda de agosto o se habian pasado por alto.",
+  "Paino boreal: se ven el obispillo blanco partido por una linea oscura, la cola ahorquillada y la barra clara del ala, que lo separan de los otros painos.",
+  "Pardela balear: parda, sin contraste limpio entre lomo y cuello. Tomada en Bretana, fuera del Mediterraneo, donde la pardela mediterranea es rara. Identificacion del autor confirmada por otra persona en iNaturalist (observacion 100349711)."
+ ],
+ "revisada": "2026-12-30",
+ "fotos": {
+  "oceanodroma-leucorhoa": {
+   "archivo": "Leach's Storm-petrel Saint-Jean-de-Monts 02.jpg",
+   "autor": "Alexis Lours",
+   "licencia": "CC BY 4.0",
+   "licenciaUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Leach%27s_Storm-petrel_Saint-Jean-de-Monts_02.jpg",
+   "ancho": 5997,
+   "alto": 3998,
+   "fechaToma": "2023-11-04",
+   "lugar": "Saint-Jean-de-Monts, Francia",
+   "valoracion": "Quality image"
+  },
+  "puffinus-mauretanicus": {
+   "archivo": "Puffinus mauretanicus - Julien Renoult - 167470324.jpeg",
+   "autor": "Julien Renoult",
+   "licencia": "CC BY 4.0",
+   "licenciaUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "paginaArchivo": "https://commons.wikimedia.org/wiki/File:Puffinus_mauretanicus_-_Julien_Renoult_-_167470324.jpeg",
+   "ancho": 1564,
+   "alto": 1042,
+   "fechaToma": "2021-08-25",
+   "lugar": "Sur de Finisterre, Bretaña, Francia",
+   "valoracion": ""
+  }
+ }
+}
