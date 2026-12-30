@@ -454,5 +454,35 @@ class ZonasDeInterior(unittest.TestCase):
         self.assertTrue(all(milano.get("donana", [0])))
 
 
+class AvesMarinasFechadas(unittest.TestCase):
+    """t55: con el alcatraz como medida de cuánta gente mira al mar, las cinco
+    marinas dejan de estar sin fechar. La lechuza sigue sin dato (t56)."""
+
+    MARINAS = {
+        "melanitta-nigra": {7},
+        "gavia-stellata": set(range(2, 12)),
+        "oceanodroma-leucorhoa": set(range(3, 10)),
+        "stercorarius-skua": {6},
+        "alca-torda": set(range(6, 11)),
+    }
+
+    def setUp(self):
+        datos = json.loads((RAIZ / "app/datos/especies.json").read_text(encoding="utf-8"))
+        self.por_id = {e["id"]: e for e in datos["especies"]}
+
+    def test_solo_la_lechuza_se_queda_sin_fenologia(self):
+        self.assertEqual({i for i, e in self.por_id.items() if e.get("notaFenologia")},
+                         {"tyto-alba"})
+
+    def test_meses_ausentes_y_ninguna_maxima_inventada(self):
+        for eid, ausentes in self.MARINAS.items():
+            with self.subTest(especie=eid):
+                e = self.por_id[eid]
+                self.assertEqual({i + 1 for i, m in enumerate(e["meses"]) if m == 0}, ausentes)
+                self.assertLessEqual(max(e["meses"]), 1)
+                self.assertEqual(e["confianza"], "estimado")
+                self.assertIn("GBIF", e.get("fuenteFenologia", ""))
+
+
 if __name__ == "__main__":
     unittest.main()

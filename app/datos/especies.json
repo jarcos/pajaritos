@@ -1,7 +1,7 @@
 {
  "version": "2026-08-17",
  "fuente": "60 especies de arranque · Aves de la ría de Huelva (Autoridad Portuaria de Huelva + SEO/BirdLife)",
- "nota": "La fenología marcada como 'verificado' procede de la matriz del plan de la guía. El resto entra como 'estimado' con presencia genérica y debe contrastarse con los barcharts de eBird de los hotspots del Odiel antes de darse por buena. · Las estimadas con patrón sólido llevan matriz derivada de los barcharts de eBird del Odiel (20/08/2026, herramientas/contrastar-fenologia.py). Siguen marcadas como estimadas a propósito: el barchart mide detectabilidad y la matriz del plan, abundancia. · Las estimadas con patrón sólido llevan matriz derivada de los barcharts de eBird del Odiel (21/08/2026, herramientas/contrastar-fenologia.py). Siguen marcadas como estimadas a propósito: el barchart mide detectabilidad y la matriz del plan, abundancia. · Las zonas Sierra y Andévalo se contrastaron el 30/12/2026 con los registros de eBird publicados en GBIF (2010-2026): entra la especie que llega al 3 % de los registros de la más vista de la zona. La lechuza común se queda por el atlas del MITECO, porque eBird casi no recoge nocturnas. Con el mismo corte entraron ese día en Doñana chorlitejo grande, zampullín cuellinegro, correlimos común y correlimos tridáctilo; el chorlitejo patinegro (2,4 %) entró porque el MITECO lo da como reproductor en el parque. · `mesesPorZona` (30/12/2026) corrige la presencia y la ausencia de 15 especies en Sierra, Andévalo y Doñana con los registros mensuales de eBird en GBIF (2010-2026). La máxima y la cría siguen siendo las del Odiel: los registros no las miden. La zona que falta usa `meses`.",
+ "nota": "La fenología marcada como 'verificado' procede de la matriz del plan de la guía. El resto entra como 'estimado' con presencia genérica y debe contrastarse con los barcharts de eBird de los hotspots del Odiel antes de darse por buena. · Las estimadas con patrón sólido llevan matriz derivada de los barcharts de eBird del Odiel (20/08/2026, herramientas/contrastar-fenologia.py). Siguen marcadas como estimadas a propósito: el barchart mide detectabilidad y la matriz del plan, abundancia. · Las estimadas con patrón sólido llevan matriz derivada de los barcharts de eBird del Odiel (21/08/2026, herramientas/contrastar-fenologia.py). Siguen marcadas como estimadas a propósito: el barchart mide detectabilidad y la matriz del plan, abundancia. · Las zonas Sierra y Andévalo se contrastaron el 30/12/2026 con los registros de eBird publicados en GBIF (2010-2026): entra la especie que llega al 3 % de los registros de la más vista de la zona. La lechuza común se queda por el atlas del MITECO, porque eBird casi no recoge nocturnas. Con el mismo corte entraron ese día en Doñana chorlitejo grande, zampullín cuellinegro, correlimos común y correlimos tridáctilo; el chorlitejo patinegro (2,4 %) entró porque el MITECO lo da como reproductor en el parque. · `mesesPorZona` (30/12/2026) corrige la presencia y la ausencia de 15 especies en Sierra, Andévalo y Doñana con los registros mensuales de eBird en GBIF (2010-2026). La máxima y la cría siguen siendo las del Odiel: los registros no las miden. La zona que falta usa `meses`. · Negrón, colimbo chico, paíño boreal, págalo grande y alca se fecharon el 30/12/2026 con eBird en GBIF, usando el alcatraz como medida de cuánta gente mira al mar (informe-fenologia-mar.md). Sólo presencia y ausencia: sin máxima.",
  "grupos": [
   {
    "id": "anatidas",
@@ -73,7 +73,7 @@
     1,
     1,
     1,
-    1,
+    0,
     1,
     1,
     1,
@@ -106,9 +106,9 @@
     "modificada": true,
     "revisada": "2026-09-29"
    },
-   "notaFenologia": "Sin fenología: los hotspots del Odiel son marisma y laguna, y no sale en ninguno. El barchart de la provincia confirma que está en Huelva, pero su denominador incluye listas de interior y no sirve para fechar. Necesita un punto de seawatch.",
    "fuenteIdentificacion": "guia-seo",
-   "notaIdentificacion": "El PDF llama naranja a la mancha del pico; las guías de campo la dan amarilla, que es como está descrita aquí."
+   "notaIdentificacion": "El PDF llama naranja a la mancha del pico; las guías de campo la dan amarilla, que es como está descrita aquí.",
+   "fuenteFenologia": "eBird en GBIF, 2005-2026: 105 registros en la costa de Huelva y 477 en el golfo de Cádiz, comparados con los días en que se vio alcatraz. Dice si está, no cuántas hay: sigue siendo estimación."
   },
   {
    "id": "mergus-serrator",
@@ -175,16 +175,16 @@
    ],
    "meses": [
     1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
     1
    ],
    "confianza": "estimado",
@@ -214,8 +214,8 @@
     "modificada": true,
     "revisada": "2026-09-29"
    },
-   "notaFenologia": "Sin fenología: los hotspots del Odiel son marisma y laguna, y no sale en ninguno. El barchart de la provincia confirma que está en Huelva, pero su denominador incluye listas de interior y no sirve para fechar. Necesita un punto de seawatch.",
-   "fuenteIdentificacion": "guia-seo"
+   "fuenteIdentificacion": "guia-seo",
+   "fuenteFenologia": "eBird en GBIF, 2005-2026: 34 registros en la costa de Huelva y 37 en el golfo de Cádiz, comparados con los días en que se vio alcatraz. Dice si está, no cuántas hay: sigue siendo estimación. Muestra pequeña."
   },
   {
    "id": "podiceps-nigricollis",
@@ -345,13 +345,13 @@
    "meses": [
     1,
     1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
     1,
     1,
     1
@@ -382,8 +382,8 @@
     "modificada": true,
     "revisada": "2026-12-30"
    },
-   "notaFenologia": "Sin fenología: los hotspots del Odiel son marisma y laguna, y no sale en ninguno. El barchart de la provincia confirma que está en Huelva, pero su denominador incluye listas de interior y no sirve para fechar. Necesita un punto de seawatch.",
-   "fuenteIdentificacion": "guia-seo"
+   "fuenteIdentificacion": "guia-seo",
+   "fuenteFenologia": "eBird en GBIF, 2005-2026: 43 registros en la costa de Huelva y 180 en el golfo de Cádiz, comparados con los días en que se vio alcatraz. Dice si está, no cuántas hay: sigue siendo estimación. Muestra pequeña."
   },
   {
    "id": "morus-bassanus",
@@ -452,7 +452,7 @@
     1,
     1,
     1,
-    1,
+    0,
     1,
     1,
     1,
@@ -491,8 +491,8 @@
     "modificada": true,
     "revisada": "2026-09-29"
    },
-   "notaFenologia": "Sin fenología: los hotspots del Odiel son marisma y laguna, y no sale en ninguno. El barchart de la provincia confirma que está en Huelva, pero su denominador incluye listas de interior y no sirve para fechar. Necesita un punto de seawatch.",
-   "fuenteIdentificacion": "guia-seo"
+   "fuenteIdentificacion": "guia-seo",
+   "fuenteFenologia": "eBird en GBIF, 2005-2026: 308 registros en la costa de Huelva y 1778 en el golfo de Cádiz, comparados con los días en que se vio alcatraz. Dice si está, no cuántas hay: sigue siendo estimación."
   },
   {
    "id": "phalacrocorax-carbo",
@@ -2951,11 +2951,11 @@
     1,
     1,
     1,
-    1,
-    1,
-    1,
-    1,
-    1,
+    0,
+    0,
+    0,
+    0,
+    0,
     1,
     1
    ],
@@ -2985,10 +2985,10 @@
     "modificada": true,
     "revisada": "2026-09-29"
    },
-   "notaFenologia": "Sin fenología: los hotspots del Odiel son marisma y laguna, y no sale en ninguno. El barchart de la provincia confirma que está en Huelva, pero su denominador incluye listas de interior y no sirve para fechar. Necesita un punto de seawatch.",
    "fuenteIdentificacion": "seo-web",
    "notaIdentificacion": "El pico comprimido y la cola puntiaguda son añadidos propios.",
-   "fuenteIdentificacionUrl": "https://seo.org/ave/alca-comun/"
+   "fuenteIdentificacionUrl": "https://seo.org/ave/alca-comun/",
+   "fuenteFenologia": "eBird en GBIF, 2005-2026: 440 registros en la costa de Huelva y 945 en el golfo de Cádiz, comparados con los días en que se vio alcatraz. Dice si está, no cuántas hay: sigue siendo estimación."
   },
   {
    "id": "tyto-alba",
